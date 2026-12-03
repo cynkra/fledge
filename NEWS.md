@@ -1,5 +1,12 @@
 <!-- NEWS.md is maintained by https://fledge.cynkra.com, contributors should not edit this file -->
 
+# fledge 0.1.99.9078 (2026-12-03)
+
+## Chore
+
+- Auto-update from GitHub Actions (#1107).
+
+
 # fledge 0.1.99.9077 (2026-11-27)
 
 ## Chore
