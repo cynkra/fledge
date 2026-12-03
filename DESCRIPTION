@@ -67,7 +67,7 @@ Config/autostyle/scope: line_breaks
 Config/autostyle/strict: true
 Config/Needs/readme: r-lib/downlit@f-readme-document
 Config/Needs/website: cynkra/cynkratemplate
-Config/roxygen2/version: 8.1.1.9000
+Config/roxygen2/version: 8.1.2.9000
 Config/testthat/edition: 3
 Config/testthat/parallel: true
 Config/testthat/start-first: auto, demo, parse-news-items, bump_version
