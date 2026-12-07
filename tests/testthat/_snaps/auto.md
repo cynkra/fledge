@@ -73,5 +73,5 @@
       ! The version in 'DESCRIPTION' differs from the version of the first section in 'NEWS.md'.
       x 'DESCRIPTION': "0.0.5".
       x 'NEWS.md': "0.0.1".
-      i Run `fledge::plan_release()` or align the versions before calling `fledge::release()`.
+      i Align the versions, then call `fledge::release()` again.
 

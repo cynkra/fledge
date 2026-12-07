@@ -479,7 +479,7 @@ check_news_version <- function() {
       "The version in {.file DESCRIPTION} differs from the version of the first section in {.file NEWS.md}.",
       x = "{.file DESCRIPTION}: {.val {as.character(desc_version)}}.",
       x = "{.file NEWS.md}: {.val {as.character(news_version)}}.",
-      i = "Run {.run fledge::plan_release()} or align the versions before calling {.run fledge::release()}."
+      i = "Align the versions, then call {.run fledge::release()} again."
     ))
   }
 
