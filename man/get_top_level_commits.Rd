@@ -12,15 +12,14 @@ get_top_level_commits(since = NULL)
 If \code{NULL}, the entire log is retrieved.}
 }
 \value{
-A \link[tibble:tibble]{tibble::tibble} with at least two columns:
+A \link[tibble:tibble]{tibble} with at least two columns:
 \itemize{
 \item \code{commit}: the commit SHA
 \item \code{message}: the commit message
 }
 }
 \description{
-Return all top-level commits since a particular version
-as commit objects.
+Return all top-level commits since a particular version as commit objects.
 }
 \examples{
 # Create mock package in a temporary directory.
