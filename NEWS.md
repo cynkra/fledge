@@ -1,5 +1,500 @@
 <!-- NEWS.md is maintained by https://fledge.cynkra.com, contributors should not edit this file -->
 
+# fledge 0.1.99.9078 (2026-12-03)
+
+## Chore
+
+- Auto-update from GitHub Actions (#1107).
+
+
+# fledge 0.1.99.9077 (2026-11-27)
+
+## Chore
+
+- Declare every vignette builder in DESCRIPTION (#1104).
+
+- Tidy DESCRIPTION with usethis::use_tidy_description() (#1103).
+
+## Continuous integration
+
+- Sync the workflows with cynkra/cynkratemplate (#1102).
+
+
+# fledge 0.1.99.9076 (2026-11-27)
+
+## Chore
+
+- Auto-update from GitHub Actions (#1099).
+
+## Continuous integration
+
+- Sync the workflows with cynkra/cynkratemplate (#1100).
+
+
+# fledge 0.1.99.9075 (2026-11-01)
+
+## Chore
+
+- Drop the local favicon copy, the template ships it (#1097).
+
+
+# fledge 0.1.99.9074 (2026-10-10)
+
+## Chore
+
+- Auto-update from GitHub Actions (#1095).
+
+
+# fledge 0.1.99.9073 (2026-09-27)
+
+## Chore
+
+- Auto-update from GitHub Actions (#1093).
+
+## Continuous integration
+
+- Run coverage checks after pkgdown push.
+
+## Documentation
+
+- Break lines at meaning boundaries (#1084).
+
+- Drop the branch from the coverage badge (#1082).
+
+
+# fledge 0.1.99.9072 (2026-09-26)
+
+- Refactor(ci): Serve the revdep scripts with the actions instead of copying them (cynkra/cynkratemplate#149).
+
+- Feat(ci): Run R-hub checks on every `cran-*` push, through `rhub-setup` and `rhub-check` actions (cynkra/cynkratemplate#145).
+
+- Feat(ci): Report coverage on pull requests from this repository (cynkra/cynkratemplate#146).
+
+- Ci: Bound every job with `timeout-minutes` (cynkra/cynkratemplate#144).
+
+- Fix(revdep2): Let a slice with no packages check nothing instead of failing (cynkra/cynkratemplate#150).
+
+
+# fledge 0.1.99.9071 (2026-09-26)
+
+## Documentation
+
+- Harmonize README and pkgdown front page rendering (#1083).
+
+- Use `pak::pak()` for the development install (#1080).
+
+
+# fledge 0.1.99.9070 (2026-09-13)
+
+## Chore
+
+- Remove Copilot setup steps.
+
+## Uncategorized
+
+- Refactor(ci): Move every script out of the workflows and into a named action (cynkra/cynkratemplate#120).
+
+- Refactor(ci): Make an action of what the workflows say more than once.
+
+- Refactor(ci): Move every script that could change out of the workflows.
+
+- Refactor(ci): Extract the last three scripts, which only a named action can hold.
+
+- Fix(ci): Keep the raw name expression out of the running job's step list (cynkra/cynkratemplate#119).
+
+- Fix(fledge): Push the bump to the default branch wherever that is allowed (cynkra/cynkratemplate#117).
+
+- Fix(ci): Make a failing `rcc` run say what failed, and link to it (cynkra/cynkratemplate#115).
+
+- Fix(ci): Exempt deprecation warnings from the roxygenize warning gate (cynkra/cynkratemplate#114).
+
+
+# fledge 0.1.99.9069 (2026-09-13)
+
+## Features
+
+### ci
+
+- Align the `revdep2`, `revdep4` and `revdepx` subsystems with `rigraph`.
+
+## Uncategorized
+
+- Fix(ci): Survive an archived CRAN package, and install it from where it still lives.
+
+- Ci: Fail the roxygenize step on roxygen2 warnings (#111).
+
+
+# fledge 0.1.99.9068 (2026-09-05)
+
+## Bug fixes
+
+### ci
+
+- Backport kit fixes from `rigraph`, `duckdb-r` and `dm`.
+
+
+# fledge 0.1.99.9067 (2026-08-08)
+
+## Continuous integration
+
+- Wrap the commit status update into an action.
+
+- Route ccache through one-word compiler wrappers on Unix.
+
+- Name every step and restore the log entry `setup-pandoc` swallows.
+
+
+# fledge 0.1.99.9066 (2026-08-06)
+
+## Continuous integration
+
+- Add sharded `revdep2` workflow.
+
+## Uncategorized
+
+- Ci: Harden `workflow_run` workflows against untrusted pull requests (#106).
+
+- Ci: Pin third-party actions to commits and let Renovate keep them pinned (#105).
+
+
+# fledge 0.1.99.9065 (2026-08-05)
+
+## Chore
+
+- Auto-update from GitHub Actions (#1075).
+
+## Continuous integration
+
+- Remove unused pr-commands workflow.
+
+## Uncategorized
+
+- Ci: Give every workflow and job an explicit `permissions` block (#103).
+
+- Ci: Pass workflow context through the environment, not into script text (#102).
+
+
+# fledge 0.1.99.9064 (2026-07-28)
+
+- Ci: Run all smoke-test checks even when one fails (#97).
+
+- Ci: Link the responsible workflow run in snapshot update PRs (#96).
+
+
+# fledge 0.1.99.9063 (2026-07-25)
+
+## Continuous integration
+
+- Lock down `format-suggest` egress (audit → block).
+
+
+# fledge 0.1.99.9062 (2026-07-24)
+
+## Bug fixes
+
+### ci
+
+- Emit empty package matrix when there are no (rev)deps.
+
+
+# fledge 0.1.99.9061 (2026-07-22)
+
+## Continuous integration
+
+- Run on Ubuntu 26.04.
+
+- Align workflows with template.
+
+
+# fledge 0.1.99.9060 (2026-07-02)
+
+## Chore
+
+- Auto-update from GitHub Actions (#1068).
+
+
+# fledge 0.1.99.9059 (2026-05-24)
+
+## Continuous integration
+
+- Update ccache-action reference.
+
+- Bump action version.
+
+
+# fledge 0.1.99.9058 (2026-05-16)
+
+## Continuous integration
+
+- Conditionally install fledge package based on repository (#1060).
+
+
+# fledge 0.1.99.9057 (2026-05-14)
+
+## Chore
+
+- Add ccache to `.gitignore` and `.Rbuildignore`.
+
+## Continuous integration
+
+- Create snapshot update PR against correct branch.
+
+- Add reference to `/apply-patch` workflow in commit message.
+
+- Clarify rationale for not deploying on schedule.
+
+
+# fledge 0.1.99.9056 (2026-05-10)
+
+## Continuous integration
+
+- Only run fledge on pushes to main.
+
+
+# fledge 0.1.99.9055 (2026-05-10)
+
+## Continuous integration
+
+- Tweak fledge workflow and ccache action.
+
+
+# fledge 0.1.99.9054 (2026-05-06)
+
+## Continuous integration
+
+- Cosmetics.
+
+- Bump action versions.
+
+- Install clang-format-21.
+
+- Align fledge workflow.
+
+- Harmonize.
+
+
+# fledge 0.1.99.9053 (2026-05-04)
+
+## Chore
+
+- Auto-update from GitHub Actions (#1054).
+
+
+# fledge 0.1.99.9052 (2026-03-12)
+
+## Chore
+
+- Auto-update from GitHub Actions (#1050).
+
+
+# fledge 0.1.99.9051 (2026-03-10)
+
+## Chore
+
+- `use_tidy_description()`.
+
+## Documentation
+
+- Add cynkra's ROR ID (#857).
+
+
+# fledge 0.1.99.9050 (2026-03-08)
+
+## Chore
+
+- Auto-update from GitHub Actions (#1047).
+
+
+# fledge 0.1.99.9049 (2026-02-27)
+
+## Testing
+
+- Update demo snapshot (#854).
+
+
+# fledge 0.1.99.9048 (2026-01-14)
+
+## Continuous integration
+
+- Fix comment (#1040).
+
+- Tweaks (#1039).
+
+- Test all R versions on branches that start with cran- (#1038).
+
+
+# fledge 0.1.99.9047 (2025-12-01)
+
+## Testing
+
+- Avoid setting global Git option.
+
+
+# fledge 0.1.99.9046 (2025-11-27)
+
+## Continuous integration
+
+- Fix httptest2 test.
+
+
+# fledge 0.1.99.9045 (2025-11-26)
+
+## Continuous integration
+
+- Fix tests.
+
+
+# fledge 0.1.99.9044 (2025-11-17)
+
+## Continuous integration
+
+- Install binaries from r-universe for dev workflow (#1032).
+
+
+# fledge 0.1.99.9043 (2025-11-12)
+
+## Continuous integration
+
+- Fix reviewdog and add commenting workflow (#1030).
+
+
+# fledge 0.1.99.9042 (2025-11-10)
+
+## Features
+
+- Treat versions with two components as release versions.
+
+## Continuous integration
+
+- Review env vers when installing, more careful foreign runs, format with `clang-format` (#1028).
+
+
+# fledge 0.1.99.9041 (2025-11-08)
+
+## Continuous integration
+
+- Format with air, check detritus, better handling of `extra-packages` (#923).
+
+## documentation
+
+- Update function reference links in README.md (#880).
+
+
+# fledge 0.1.99.9040 (2025-05-04)
+
+## Continuous integration
+
+- Enhance permissions for workflow (#872).
+
+
+# fledge 0.1.99.9039 (2025-04-30)
+
+## Continuous integration
+
+- Permissions, better tests for missing suggests, lints (#870).
+
+- Only fail covr builds if token is given (#867).
+
+- Always use `_R_CHECK_FORCE_SUGGESTS_=false` (#866).
+
+- Correct installation of xml2 (#863).
+
+- Explain (#861).
+
+- Add xml2 for covr, print testthat results (#860).
+
+- Sync (#859).
+
+
+# fledge 0.1.99.9038 (2025-04-06)
+
+## Chore
+
+- Extract `get_release_branch_from_version()`.
+
+
+# fledge 0.1.99.9037 (2024-12-26)
+
+## Features
+
+- `bump_version(which = "dev")` always bumps from non-dev.
+
+## Chore
+
+- IDE.
+
+
+# fledge 0.1.99.9036 (2024-12-12)
+
+## Bug fixes
+
+- Support empty commit messages.
+
+- `is_news_consistent()` detects releases of the kind x.y.z-w.
+
+- Work around bug in `order()` for package versions.
+
+- Use correct version for checking GH release.
+
+- Use correct version for checking GH release.
+
+- `release_after_cran_built_binaries()` works correctly again (#848).
+
+## Features
+
+- Better entry if PR info could not be extracted.
+
+- Support versions of the form x.y.z-w for tagging.
+
+- Newsworthy commits are searched along the first parents only, picking up all relevant commits (#847).
+
+- Determining the most recent tag now uses the new `get_last_version_tag()` and works when the version tag is on a diverged branch (e.g., after squash-merging) (#844).
+
+- Consistent protection of hash tag (#836).
+
+- Keep empty lines when merging (#834).
+
+- `plan_release()` pulls the current branch (#831).
+
+## Chore
+
+- Get tagging information from fledgling.
+
+- Clear clipboard after successful discovery of CRAN URL.
+
+- Check token early for automation (#841).
+
+- Refactor (#835).
+
+## Continuous integration
+
+- Install R.
+
+- Avoid failure in fledge workflow if no changes (#851).
+
+- Fetch tags for fledge workflow to avoid unnecessary NEWS entries (#850).
+
+- Use larger retry count for lock-threads workflow (#849).
+
+- Ignore errors when removing pkg-config on macOS (#840).
+
+- Explicit permissions (#839).
+
+- Use styler from main branch (#838).
+
+- Need to install R on Ubuntu 24.04 (#837).
+
+- Use Ubuntu 24.04 and styler PR (#829).
+
+## Testing
+
+- Fix test (#846).
+
+## Uncategorized
+
+- Ci: Fix macOS (#16) (#830).
+
+
 # fledge 0.1.99.9035 (2024-11-24)
 
 ## Features

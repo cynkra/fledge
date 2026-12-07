@@ -7,19 +7,19 @@
 get_top_level_commits(since = NULL)
 }
 \arguments{
-\item{since}{A commit SHA, e.g. as returned from \code{\link[=get_last_tag]{get_last_tag()}}.
+\item{since}{A commit SHA, e.g. as returned in the \code{commit} component of
+\code{\link[=get_last_version_tag]{get_last_version_tag()}}.
 If \code{NULL}, the entire log is retrieved.}
 }
 \value{
-A \link[tibble:tibble]{tibble::tibble} with at least two columns:
+A \link[tibble:tibble]{tibble} with at least two columns:
 \itemize{
 \item \code{commit}: the commit SHA
 \item \code{message}: the commit message
 }
 }
 \description{
-Return all top-level commits since a particular version
-as commit objects.
+Return all top-level commits since a particular version as commit objects.
 }
 \examples{
 # Create mock package in a temporary directory.

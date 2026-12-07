@@ -45,6 +45,11 @@ treat_commit_message <- function(commit_df) {
     purrr::map_chr(remove_housekeeping) %>%
     purrr::map(extract_newsworthy_items)
 
+  # For empty commit messages
+  if (length(default_newsworthy) == 0) {
+    return(NULL)
+  }
+
   if (nrow(default_newsworthy[[1]]) > 0) {
     return(default_newsworthy[[1]])
   }
@@ -371,7 +376,9 @@ harvest_pr_data <- function(message) {
   )
 
   tibble::tibble(
-    title = pr_info$title %||% NA_character_,
+    # FIXME: Better default message without PR info
+    # if the message is already in Conventional Commit format
+    title = pr_info$title %||% paste0("- ", message),
     pr_number = pr_number,
     issue_numbers = list(issue_numbers),
     external_ctb = external_ctb,

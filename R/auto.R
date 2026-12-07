@@ -3,23 +3,21 @@
 #' `plan_release()` is run
 #' when a milestone in the development of a package is reached
 #' and it is ready to be sent to CRAN.
-#' By default, this function will initiate a pre-release, indicated by `9900`
-#' in the fourth component of the version number.
-#' Pass `which = "patch"`, `which = "minor"`, or `which = "major"` to
-#' initiate a release with the corresponding version number.
+#' By default, this function will initiate a pre-release, indicated by `9900` in the fourth component of the version number.
+#' Pass `which = "patch"`, `which = "minor"`, or `which = "major"` to initiate a release with the corresponding version number.
 #'
 #' `plan_release()`:
 #' - Ensures that no modified files are in the Git index.
 #' - Creates a pre-release or release branch and bumps the version accordingly.
-#' - Writes/updates `cran-comments.md` with useful information about the current
-#'   release process.
+#' - Writes/updates `cran-comments.md` with useful information about the current release process.
 #' - Runs `urlchecker::url_update()`, `devtools::check_win_devel()`,
 #'   and `rhub::rhub_check(platforms = rhub::rhub_platforms()$name)`
-#'   in the background of the RStudio IDE, or prompts the user to do so.
+#'   in the background of the RStudio IDE,
+#'   or prompts the user to do so.
 #' - Opens a pull request for the release branch for final checks.
 #'
-#' @param which Component of the version number to update. Supported
-#'   values are
+#' @param which Component of the version number to update.
+#'   Supported values are
 #'   * `"pre-patch"` (default, `x.y.z.9900`)
 #'   * `"pre-minor"` (`x.y.99.9900`),
 #'   * `"pre-major"` (`x.99.99.9900`),
@@ -38,6 +36,9 @@ plan_release <- function(
   force = FALSE
 ) {
   which <- arg_match(which)
+
+  # Check PAT early
+  check_gh_pat("repo")
 
   local_repo()
   check_main_branch("plan_release()")
@@ -63,13 +64,10 @@ plan_release_impl <- function(which, force) {
   # Checking if it's an orphan branch: https://github.com/r-lib/gert/issues/139
   stopifnot(get_branch_name() != "HEAD")
 
-  # Check PAT early
-  check_gh_pat("repo")
-
   orig_fledgeling <- read_fledgling()
 
   fledgeling <- update_news_impl(
-    default_commit_range(),
+    default_commit_range(current_version = orig_fledgeling$version),
     which = "dev",
     fledgeling = orig_fledgeling,
     no_change_message = NA_character_
@@ -280,9 +278,12 @@ merge_dev_news <- function(fledgeling, new_version) {
   fledgeling
 }
 
+get_release_branch_from_version <- function(version) {
+  paste0("cran-", version)
+}
+
 check_release_branch <- function(new_version) {
-  # FIXME: extract functions to go from version to branch name and vice versa
-  branch_name <- paste0("cran-", new_version)
+  branch_name <- get_release_branch_from_version(new_version)
 
   if (gert::git_branch_exists(branch_name)) {
     cli_abort(c(
@@ -295,7 +296,7 @@ check_release_branch <- function(new_version) {
 create_release_branch <- function(version,
                                   force,
                                   ref = "HEAD") {
-  branch_name <- paste0("cran-", version)
+  branch_name <- get_release_branch_from_version(version)
 
   if (fledge_chatty()) cli_alert("Creating branch {.field {branch_name}}.")
 
@@ -457,14 +458,11 @@ release_impl <- function() {
 }
 
 is_news_consistent <- function() {
-  headers <- with_repo(get_news_headers())
+  headers <- get_news_headers()
 
+  is_release <- version_is_release(utils::head(headers$version, 3))
   # One entry is fine, zero entries are an error
-  if (length(headers$version) <= 1) {
-    return(length(headers$version) == 1)
-  }
-
-  !any(is_dev_version(headers$version[1:2]))
+  length(is_release) > 0 && all(is_release)
 }
 
 get_cran_comments_text <- function() {
@@ -491,13 +489,15 @@ auto_confirm <- function() {
       if (has_length(url, 1) && grepl("^https://xmpalantir\\.wu\\.ac\\.at/cransubmit/conf_mail\\.php[?]code=", url)) {
         break
       }
-      Sys.sleep(0.01)
+      Sys.sleep(0.1)
     },
     interrupt = function(e) {
       cli_ul("Restart with {.fun fledge:::auto_confirm} (or confirm manually), re-release with {.fun fledge:::release}.")
       rlang::cnd_signal(e)
     }
   )
+
+  clipr::write_clip("")
 
   code <- paste0('utils::browseURL("', get_confirm_url(url), '")')
   if (fledge_chatty()) cli_ul("Run {.run {code}}.")
@@ -551,12 +551,15 @@ post_release_impl <- function() {
   # End extension points
 }
 
-create_github_release <- function() {
-  # FIXME: Extract function, add test
-  version <- get_last_release_version()
+create_github_release <- function(version) {
+  fledgling <- read_fledgling()
+
+  version <- get_last_release_version(fledgling)
   tag <- paste0("v", version)
 
-  if (fledge_chatty()) cli_alert("Creating GitHub release {.val {tag}}.")
+  if (fledge_chatty()) {
+    cli_alert("Creating GitHub release {.val {tag}}.")
+  }
 
   if (nzchar(Sys.getenv("FLEDGE_TEST_NOGH"))) {
     cli_alert("Omitting in test.")
@@ -575,8 +578,6 @@ create_github_release <- function() {
     }
     return(invisible())
   }
-
-  fledgling <- read_fledgling()
 
   stopifnot(sum(fledgling[["news"]]$version == version) == 1)
   header <- paste0(fledgling$name, " ", version)
@@ -661,7 +662,7 @@ check_post_release <- function() {
   # Need PAT for creating GitHub release
   check_gh_pat("repo")
 
-  if (!no_change(main_branch)) {
+  if (!no_change()) {
     cli_abort(c(
       "The main branch contains newsworthy commits.",
       i = "Run {.run fledge::bump_version()} on the main branch."
@@ -806,11 +807,22 @@ release_after_cran_built_binaries <- function() {
   }
 }
 
-get_last_release_version <- function() {
-  tag_df <- get_last_tag_impl(
-    pattern = "^v[0-9]+[.][0-9]+[.][0-9]+(?:[.-][0-9]{1,3})?$"
-  )
-  as.package_version(gsub("^v", "", tag_df$name))
+get_last_release_version <- function(fledgling = NULL) {
+  if (is.null(fledgling)) {
+    fledgling <- read_fledgling()
+  }
+
+  is_release <- which(version_is_release(fledgling$news$version))
+
+  if (length(is_release) == 0) {
+    return(NULL)
+  }
+
+  fledgling$news$version[[is_release[[1]]]]
+}
+
+version_is_release <- function(x) {
+  grepl("^[0-9]+[.][0-9]+(?:[.][0-9]+(?:[.-][0-9]{1,3})?)?$", x)
 }
 
 cran_release_pr_title <- function(version) {
@@ -826,8 +838,8 @@ extract_version_pr <- function(title) {
   regmatches(title, matches)
 }
 
-no_change <- function(ref = "HEAD") {
+no_change <- function(ref) {
   # Only review meaningful comments
-  news <- collect_news(default_commit_range(ref), no_change_message = NA_character_)
+  news <- collect_news(default_commit_range(ref = ref), no_change_message = NA_character_)
   NROW(news) == 0
 }

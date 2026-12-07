@@ -7,8 +7,7 @@
 tag_version(force = FALSE)
 }
 \arguments{
-\item{force}{Re-tag even if the last commit wasn't created by
-\code{\link[=bump_version]{bump_version()}}.  Useful when defining a CRAN release.}
+\item{force}{Re-tag even if the last commit wasn't created by \code{\link[=bump_version]{bump_version()}}.  Useful when defining a CRAN release.}
 }
 \value{
 The created tag, invisibly.
@@ -36,6 +35,6 @@ with_demo_project({
   gert::git_add("NEWS.md")
   gert::git_commit(message = "release notes tweaking")
   fledge::tag_version()
-  print(fledge::get_last_tag())
+  print(fledge::get_last_version_tag())
 })
 }
