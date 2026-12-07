@@ -30,7 +30,7 @@
       > Deleting tag v0.0.0.9001.
       v Resetting to parent commit 42.
     Code
-      usethis::use_r("blop")
+      use_r("blop")
       fast_git_add("R/blop.R")
       c <- gert::git_commit("* Add cool blop.", author = default_gert_author(),
       committer = default_gert_committer())

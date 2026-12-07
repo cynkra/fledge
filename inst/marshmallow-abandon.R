@@ -21,7 +21,7 @@ desc::desc()
 gert::git_remote_list()
 
 # some edits ----
-usethis::use_r("bla", open = FALSE)
+use_r("bla", open = FALSE)
 gert::git_add("R/bla.R")
 gert::git_commit("* Add cool bla.")
 bump_version()

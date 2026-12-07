@@ -18,7 +18,7 @@ cran_comments <- function(pkg = ".") {
   if (!fs::file_exists(path)) {
     warning("Can't find cran-comments.md.\n",
       "This file gives CRAN volunteers comments about the submission,\n",
-      "Create it with usethis::use_cran_comments().\n",
+      "Create it with use_cran_comments().\n",
       call. = FALSE
     )
     return(character())

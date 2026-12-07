@@ -11,7 +11,7 @@ test_that("full cycle, add more to main NO PUSH", {
   create_remote(tempdir_remote)
 
   ## some edits ----
-  usethis::use_r("bla")
+  use_r("bla")
   fast_git_add("R/bla.R")
   gert::git_commit("* Add cool bla.")
   bump_version()

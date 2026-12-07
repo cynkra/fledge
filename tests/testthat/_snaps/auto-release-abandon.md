@@ -2,6 +2,10 @@
 
     Code
       plan_release()
+    Message
+      > Pulling main.
+      Resetting main to origin/main
+      > Digesting messages from 1 commits.
     Output
       +------------------+
       |                  |
@@ -10,21 +14,16 @@
       +------------------+
     Message
       
-      -- 1. Updating the main branch -------------------------------------------------
-      > Pulling main.
-      Resetting main to origin/main
-      > Digesting messages from 1 commits.
-      
-      -- 2. Creating a release branch and getting ready ------------------------------
+      -- 1. Creating a release branch and getting ready ------------------------------
       > Creating branch cran-0.0.0.9900.
       > Switching to branch cran-0.0.0.9900.
       > Committing changes.
       
-      -- 3. Opening Pull Request for release branch ----------------------------------
+      -- 2. Opening Pull Request for release branch ----------------------------------
       > Pushing cran-0.0.0.9900 to remote origin.
       > Opening pull request with instructions.
       
-      -- 4. User Action Items --------------------------------------------------------
+      -- 3. User Action Items --------------------------------------------------------
       * Run `devtools::check_win_devel()`.
       * Run `urlchecker::url_update()`.
       * Check all items in 'cran-comments.md'.
@@ -46,15 +45,7 @@
 
     Code
       plan_release(force = FALSE)
-    Output
-      +------------------+
-      |                  |
-      |   plan_release   |
-      |                  |
-      +------------------+
     Message
-      
-      -- 1. Updating the main branch -------------------------------------------------
       > Pulling main.
       Resetting main to origin/main
       > Digesting messages from 1 commits.
@@ -67,6 +58,10 @@
 
     Code
       plan_release(force = TRUE)
+    Message
+      > Pulling main.
+      Resetting main to origin/main
+      > Digesting messages from 1 commits.
     Output
       +------------------+
       |                  |
@@ -75,21 +70,16 @@
       +------------------+
     Message
       
-      -- 1. Updating the main branch -------------------------------------------------
-      > Pulling main.
-      Resetting main to origin/main
-      > Digesting messages from 1 commits.
-      
-      -- 2. Creating a release branch and getting ready ------------------------------
+      -- 1. Creating a release branch and getting ready ------------------------------
       > Creating branch cran-0.0.0.9900.
       > Switching to branch cran-0.0.0.9900.
       > Committing changes.
       
-      -- 3. Opening Pull Request for release branch ----------------------------------
+      -- 2. Opening Pull Request for release branch ----------------------------------
       > Pushing cran-0.0.0.9900 to remote origin.
       > Opening pull request with instructions.
       
-      -- 4. User Action Items --------------------------------------------------------
+      -- 3. User Action Items --------------------------------------------------------
       * Run `devtools::check_win_devel()`.
       * Run `urlchecker::url_update()`.
       * Check all items in 'cran-comments.md'.

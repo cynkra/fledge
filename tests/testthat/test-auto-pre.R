@@ -10,7 +10,7 @@ test_that("plan_release() pre-flight checks", {
   local_fledge_quiet()
   bump_version()
 
-  usethis::use_r("blop")
+  use_r("blop")
   expect_fledge_snapshot(error = TRUE, {
     plan_release()
   })

@@ -16,7 +16,7 @@ test_that("full cycle", {
   expect_contains(gert::git_remote_list()[["name"]], "origin")
 
   ## some edits ----
-  usethis::use_r("bla")
+  use_r("bla")
   fast_git_add("R/bla.R")
   gert::git_commit("* Add cool bla.")
 

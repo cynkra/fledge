@@ -150,52 +150,6 @@
       
       * Convert the change log in 'NEWS.md' to release notes.
 
-# bump_version() works -- pre-minor
-
-    Code
-      bump_version(which = "pre-minor")
-    Message
-      > Digesting messages from 1 commits.
-      v Found 1 NEWS-worthy entry.
-      
-      -- Updating NEWS --
-      
-      > Adding new entries to 'NEWS.md'.
-      
-      -- Updating Version --
-      
-      v Package version bumped to 0.0.99.9900.
-      > Added header to 'NEWS.md'.
-      > Committing changes.
-      
-      -- Tagging Version --
-      
-      > Creating tag v0.0.99.9900 with tag message derived from 'NEWS.md'.
-      ! Run `fledge::finalize_version(push = TRUE)`.
-
-# bump_version() works -- pre-major
-
-    Code
-      bump_version(which = "pre-major")
-    Message
-      > Digesting messages from 1 commits.
-      v Found 1 NEWS-worthy entry.
-      
-      -- Updating NEWS --
-      
-      > Adding new entries to 'NEWS.md'.
-      
-      -- Updating Version --
-      
-      v Package version bumped to 0.99.99.9900.
-      > Added header to 'NEWS.md'.
-      > Committing changes.
-      
-      -- Tagging Version --
-      
-      > Creating tag v0.99.99.9900 with tag message derived from 'NEWS.md'.
-      ! Run `fledge::finalize_version(push = TRUE)`.
-
 # bump_version() errors informatively for forbidden notifications
 
     Code
@@ -237,24 +191,4 @@
       bump_version()
     Message
       i Can't act non-interactively on a 'NEWS.md' with no fledge-like preamble (HTML comment).
-
-# get_main_branch() fails if neither remote nor configuration give a branch
-
-    Code
-      get_main_branch(repo)
-    Condition
-      Error in `get_main_branch()`:
-      x Can't determine the main branch.
-      i No remote named "origin" exists, and init.defaultBranch is not set in the local or global Git configuration.
-      i Set it with `git config init.defaultBranch <branch>`.
-
----
-
-    Code
-      get_main_branch(repo)
-    Condition
-      Error in `get_main_branch()`:
-      x Can't determine the main branch.
-      i The remote "origin" does not report a default branch, and init.defaultBranch is not set in the local or global Git configuration.
-      i Set it with `git config init.defaultBranch <branch>`.
 

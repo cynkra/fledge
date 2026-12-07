@@ -19,6 +19,7 @@ export(with_demo_project)
 import(cli)
 import(glue)
 import(rlang)
+import(usethis)
 importFrom(purrr,
   "%>%",
   discard,
