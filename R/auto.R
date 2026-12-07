@@ -44,6 +44,12 @@ plan_release <- function(
   check_main_branch("plan_release()")
   check_only_modified(character())
   check_gitignore("cran-comments.md")
+
+  if (fledge_chatty()) {
+    cat(boxx("plan_release", border_style = "double"))
+    cli_h1("1. Updating the main branch")
+  }
+
   pull_head()
 
   check_suggested(
@@ -84,17 +90,13 @@ plan_release_impl <- function(which, force) {
     check_release_branch(new_version)
   }
 
-  if (fledge_chatty()) {
-    cat(boxx("plan_release", border_style = "double"))
-  }
-
   # Begin extension points
   # End extension points
 
   # Don't bump here, want to be compatible with merge queues at some point
 
   if (fledge_chatty()) {
-    cli_h1("1. Creating a release branch and getting ready")
+    cli_h1("2. Creating a release branch and getting ready")
   }
 
   # regroup dev news
@@ -121,7 +123,7 @@ plan_release_impl <- function(which, force) {
   }
 
   if (fledge_chatty()) {
-    cli_h1("2. Opening Pull Request for release branch")
+    cli_h1("3. Opening Pull Request for release branch")
   }
 
   main_branch <- get_main_branch()
@@ -152,7 +154,7 @@ plan_release_impl <- function(which, force) {
     }))
 
     if (fledge_chatty()) {
-      cli_h1("3. User Action Items")
+      cli_h1("4. User Action Items")
       cli_div(theme = list(ul = list(color = "magenta")))
       cli_ul("Check all items in {.file cran-comments.md}.")
       cli_ul("Review {.file NEWS.md}.")
@@ -171,7 +173,7 @@ plan_release_impl <- function(which, force) {
   } else {
     # user action items
     if (fledge_chatty()) {
-      cli_h1("3. User Action Items")
+      cli_h1("4. User Action Items")
       cli_div(theme = list(ul = list(color = "magenta")))
       cli_ul("Run {.run devtools::check_win_devel()}.")
       if (has_src) cli_ul("Run {.run rhub::rhub_check(platforms = rhub::rhub_platforms()$name, branch = '{release_branch}')}.")
