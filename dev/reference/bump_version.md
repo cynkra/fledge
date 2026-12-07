@@ -101,7 +101,7 @@ with_demo_project({
   # Bump version with fledge.
   fledge::bump_version()
 })
-#> ✔ Setting active project to "/tmp/Rtmpdtpdmj/fledge3fde680e727e/tea".
+#> ✔ Setting active project to "/tmp/RtmpX8HEHq/fledge43e2183d6172/tea".
 #> ☐ Edit R/cool-function.R.
 #> → Digesting messages from 3 commits.
 #> ✔ Found 1 NEWS-worthy entry.

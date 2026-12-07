@@ -1,5 +1,27 @@
 # Changelog
 
+## fledge 0.1.99.9078 (2026-12-03)
+
+### Chore
+
+- Auto-update from GitHub Actions
+  ([\#1107](https://github.com/cynkra/fledge/issues/1107)).
+
+## fledge 0.1.99.9077 (2026-11-27)
+
+### Chore
+
+- Declare every vignette builder in DESCRIPTION
+  ([\#1104](https://github.com/cynkra/fledge/issues/1104)).
+
+- Tidy DESCRIPTION with usethis::use_tidy_description()
+  ([\#1103](https://github.com/cynkra/fledge/issues/1103)).
+
+### Continuous integration
+
+- Sync the workflows with cynkra/cynkratemplate
+  ([\#1102](https://github.com/cynkra/fledge/issues/1102)).
+
 ## fledge 0.1.99.9076 (2026-11-27)
 
 ### Chore
