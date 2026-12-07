@@ -71,6 +71,20 @@ test_that("Breaking change footers must be footers", {
     )$breaking
   )
 
+  # Indented continuation lines after a footer are matched in linear time
+  indented <- paste0(
+    "feat: add a\n\nRefs: one\n",
+    strrep("        continued\n", 30)
+  )
+  expect_no_warning(
+    expect_false(extract_newsworthy_items(indented)$breaking)
+  )
+  expect_true(
+    extract_newsworthy_items(
+      paste0(indented, "BREAKING CHANGE: everything changed")
+    )$breaking
+  )
+
   # Windows line endings
   expect_true(
     extract_newsworthy_items(

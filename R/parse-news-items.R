@@ -167,7 +167,8 @@ is_conventional_commit <- function(message) {
 # The token is case-sensitive.
 has_breaking_change_footer <- function(message) {
   message <- gsub("\r\n", "\n", message, fixed = TRUE)
-  other_footers <- "(?:[A-Za-z][A-Za-z-]*(?:: | #)[^\n]*\n(?:[ \t]+[^\n]*\n)*)*"
+  # Possessive quantifiers keep the match linear in the length of the message.
+  other_footers <- "(?:[A-Za-z][A-Za-z-]*+(?:: | #)[^\n]*+\n(?:[ \t][^\n]*+\n)*+)*+"
   pattern <- paste0("\n[ \t]*\n", other_footers, "BREAKING[ -]CHANGE: \\S")
   grepl(pattern, message, perl = TRUE)
 }
