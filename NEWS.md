@@ -1,5 +1,67 @@
 <!-- NEWS.md is maintained by https://fledge.cynkra.com, contributors should not edit this file -->
 
+# fledge 0.1.99.9078 (2026-12-03)
+
+## Chore
+
+- Auto-update from GitHub Actions (#1107).
+
+
+# fledge 0.1.99.9077 (2026-11-27)
+
+## Chore
+
+- Declare every vignette builder in DESCRIPTION (#1104).
+
+- Tidy DESCRIPTION with usethis::use_tidy_description() (#1103).
+
+## Continuous integration
+
+- Sync the workflows with cynkra/cynkratemplate (#1102).
+
+
+# fledge 0.1.99.9076 (2026-11-27)
+
+## Chore
+
+- Auto-update from GitHub Actions (#1099).
+
+## Continuous integration
+
+- Sync the workflows with cynkra/cynkratemplate (#1100).
+
+
+# fledge 0.1.99.9075 (2026-11-01)
+
+## Chore
+
+- Drop the local favicon copy, the template ships it (#1097).
+
+
+# fledge 0.1.99.9074 (2026-10-10)
+
+## Chore
+
+- Auto-update from GitHub Actions (#1095).
+
+
+# fledge 0.1.99.9073 (2026-09-27)
+
+## Chore
+
+- Auto-update from GitHub Actions (#1093).
+
+## Continuous integration
+
+- Run coverage checks after pkgdown push.
+
+## Documentation
+
+- Break lines at meaning boundaries (#1084).
+
+- Drop the branch from the coverage badge (#1082).
+
+
 # fledge 0.1.99.9072 (2026-09-26)
 
 - Refactor(ci): Serve the revdep scripts with the actions instead of copying them (cynkra/cynkratemplate#149).
