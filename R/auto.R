@@ -440,6 +440,7 @@ release_impl <- function() {
   check_only_modified(character())
 
   stopifnot(is_news_consistent())
+  check_news_version()
   stopifnot(is_cran_comments_good())
 
   # Begin extension points
@@ -463,6 +464,26 @@ is_news_consistent <- function() {
   is_release <- version_is_release(utils::head(headers$version, 3))
   # One entry is fine, zero entries are an error
   length(is_release) > 0 && all(is_release)
+}
+
+check_news_version <- function() {
+  fledgling <- read_fledgling()
+
+  desc_version <- fledgling$version
+  news_version <- get_news_headers(fledgling)$version[[1]]
+
+  # The tag is created from the version in DESCRIPTION, with the notes of the first NEWS.md section.
+  # Comparing parsed versions treats 1.2.3-1 and 1.2.3.1 as equal.
+  if (as.package_version(desc_version) != as.package_version(news_version)) {
+    cli::cli_abort(c(
+      "The version in {.file DESCRIPTION} differs from the version of the first section in {.file NEWS.md}.",
+      x = "{.file DESCRIPTION}: {.val {as.character(desc_version)}}.",
+      x = "{.file NEWS.md}: {.val {as.character(news_version)}}.",
+      i = "Run {.run fledge::plan_release()} or align the versions before calling {.run fledge::release()}."
+    ))
+  }
+
+  invisible()
 }
 
 get_cran_comments_text <- function() {

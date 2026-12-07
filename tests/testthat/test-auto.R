@@ -68,3 +68,36 @@ test_that("plan_release() -- force", {
   })
   expect_true(gert::git_branch_exists("cran-0.0.0.9900"))
 })
+
+test_that("release() fails if DESCRIPTION and NEWS.md versions differ", {
+  skip_if_not_installed("job")
+  skip_if_not_installed("rhub")
+  skip_if_not_installed("foghorn")
+
+  local_options(rlang_interactive = FALSE)
+  withr::local_envvar("FLEDGE_TEST_NOGH" = "no-github-no-mocking-needed-yay")
+  withr::local_envvar("FLEDGE_DONT_BOTHER_CRAN_THIS_IS_A_TEST" = "yes-a-test")
+  local_demo_project(quiet = TRUE)
+
+  tempdir_remote <- withr::local_tempdir(pattern = "remote")
+  create_remote(tempdir_remote)
+
+  local_fledge_quiet()
+  plan_release("next")
+
+  cran_comments <- get_cran_comments_text()
+  cran_comments <- gsub("- \\[ \\]", "- \\[x\\]", cran_comments)
+  brio::write_lines(cran_comments, "cran-comments.md")
+
+  # The versions agree after plan_release().
+  expect_no_error(check_news_version())
+
+  desc::desc_set_version("0.0.5")
+  fast_git_add("DESCRIPTION")
+  gert::git_commit("Bump version in DESCRIPTION only")
+
+  expect_snapshot(error = TRUE, {
+    release()
+  })
+  expect_equal(nrow(gert::git_tag_list()), 0)
+})
