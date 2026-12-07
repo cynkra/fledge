@@ -192,3 +192,23 @@
     Message
       i Can't act non-interactively on a 'NEWS.md' with no fledge-like preamble (HTML comment).
 
+# get_main_branch() fails if neither remote nor configuration give a branch
+
+    Code
+      get_main_branch(repo)
+    Condition
+      Error:
+      x Can't determine the main branch.
+      i The remote "origin" does not report a default branch, and the Git configuration init.defaultBranch is not set.
+      i Set it with `git config init.defaultBranch <branch>`.
+
+---
+
+    Code
+      get_main_branch(repo)
+    Condition
+      Error:
+      x Can't determine the main branch.
+      i The remote "origin" does not report a default branch, and the Git configuration init.defaultBranch is not set.
+      i Set it with `git config init.defaultBranch <branch>`.
+

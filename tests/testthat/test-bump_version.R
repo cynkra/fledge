@@ -141,3 +141,51 @@ test_that("bump_version() does nothing if no preamble and not interactive", {
 
   expect_snapshot(bump_version())
 })
+
+test_that("get_main_branch() falls back to the configuration if the remote can't be queried", {
+  repo <- withr::local_tempdir(pattern = "main-branch")
+  gert::git_init(repo)
+  gert::git_config_set("init.defaultbranch", "trunk", repo = repo)
+  gert::git_remote_add(file.path(repo, "does-not-exist"), "origin", repo = repo)
+
+  expect_equal(get_main_branch_remote("origin", repo), character())
+  expect_equal(get_main_branch(repo), "trunk")
+})
+
+test_that("get_main_branch() prefers the remote over the configuration", {
+  repo <- withr::local_tempdir(pattern = "main-branch")
+  remote <- withr::local_tempdir(pattern = "main-branch-remote")
+  gert::git_init(repo)
+  gert::git_config_set("user.name", "Test", repo = repo)
+  gert::git_config_set("user.email", "test@example.com", repo = repo)
+  gert::git_config_set("init.defaultbranch", "trunk", repo = repo)
+  writeLines("a", file.path(repo, "a"))
+  gert::git_add("a", repo = repo)
+  gert::git_commit("First commit", repo = repo)
+  gert::git_branch_create("devel", repo = repo)
+  gert::git_clone(repo, remote, bare = TRUE, verbose = FALSE)
+  gert::git_remote_add(remote, "origin", repo = repo)
+  gert::git_fetch("origin", repo = repo, verbose = FALSE)
+
+  expect_equal(get_main_branch(repo), "devel")
+})
+
+test_that("get_main_branch() fails if neither remote nor configuration give a branch", {
+  repo <- withr::local_tempdir(pattern = "main-branch")
+  gert::git_init(repo)
+  config <- gert::git_config(repo)
+  skip_if(
+    "init.defaultbranch" %in% config$name,
+    "init.defaultBranch is set outside of the repository"
+  )
+
+  expect_equal(get_main_branch_config(repo), character())
+  expect_snapshot(error = TRUE, {
+    get_main_branch(repo)
+  })
+
+  gert::git_remote_add(file.path(repo, "does-not-exist"), "origin", repo = repo)
+  expect_snapshot(error = TRUE, {
+    get_main_branch(repo)
+  })
+})

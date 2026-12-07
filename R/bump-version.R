@@ -95,17 +95,37 @@ get_main_branch <- function(repo = getwd()) {
   remote_list <- gert::git_remote_list(repo)
   if (remote %in% remote_list$name) {
     remote_main <- get_main_branch_remote(remote, repo)
-    if (length(remote_main)) {
+    if (length(remote_main) > 0) {
       return(remote_main)
     }
   }
 
-  get_main_branch_config(repo)
+  config_main <- get_main_branch_config(repo)
+  if (length(config_main) > 0) {
+    return(config_main)
+  }
+
+  cli::cli_abort(
+    c(
+      x = "Can't determine the main branch.",
+      i = "The remote {.val {remote}} does not report a default branch, and the Git configuration {.field init.defaultBranch} is not set.",
+      i = "Set it with {.code git config init.defaultBranch <branch>}."
+    )
+  )
 }
 
 get_main_branch_remote <- function(remote, repo) {
-  remotes <- gert::git_remote_ls(repo = repo, verbose = FALSE, remote = remote)
-  basename(as.character(remotes$symref[remotes$ref == "HEAD"]))
+  # The remote may be unreachable or unsupported, the caller then falls back to the configuration.
+  remotes <- tryCatch(
+    gert::git_remote_ls(repo = repo, verbose = FALSE, remote = remote),
+    error = function(e) NULL
+  )
+  if (is.null(remotes)) {
+    return(character())
+  }
+
+  symref <- as.character(remotes$symref[remotes$ref == "HEAD"])
+  basename(symref[!is.na(symref)])
 }
 
 get_main_branch_config <- function(repo) {
