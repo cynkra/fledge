@@ -107,7 +107,7 @@ test_that("bump_version() works -- pre-minor", {
   tempdir_remote <- withr::local_tempdir(pattern = "remote")
   create_remote(tempdir_remote)
 
-  use_r("bla")
+  usethis::use_r("bla")
   fast_git_add("R/bla.R")
   gert::git_commit("feat: Add cool bla.")
 
@@ -117,7 +117,7 @@ test_that("bump_version() works -- pre-minor", {
   })
   expect_equal(as.character(desc::desc_get_version()), "0.0.0.9001")
 
-  use_r("blop")
+  usethis::use_r("blop")
   fast_git_add("R/blop.R")
   gert::git_commit("fix: Fix blop.")
 
@@ -142,7 +142,7 @@ test_that("bump_version() works -- pre-major", {
   tempdir_remote <- withr::local_tempdir(pattern = "remote")
   create_remote(tempdir_remote)
 
-  use_r("bla")
+  usethis::use_r("bla")
   fast_git_add("R/bla.R")
   gert::git_commit("feat: Add cool bla.")
 
@@ -152,7 +152,7 @@ test_that("bump_version() works -- pre-major", {
   })
   expect_equal(as.character(desc::desc_get_version()), "0.0.0.9001")
 
-  use_r("blop")
+  usethis::use_r("blop")
   fast_git_add("R/blop.R")
   gert::git_commit("fix: Fix blop.")
 
