@@ -117,7 +117,7 @@ test_that("Can convert dev version news item to running news item", {
 
   update_news()
 
-  use_r("bla")
+  usethis::use_r("bla")
   fast_git_add("R/bla.R")
   gert::git_commit("* Add cool bla.")
 
