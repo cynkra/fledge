@@ -92,40 +92,77 @@ check_cran_branch <- function(reason) {
 
 get_main_branch <- function(repo = getwd()) {
   remote <- "origin"
+  remote_cnd <- NULL
+
   remote_list <- gert::git_remote_list(repo)
   if (remote %in% remote_list$name) {
-    remote_main <- get_main_branch_remote(remote, repo)
-    if (length(remote_main) > 0) {
+    remote_main <- tryCatch(
+      get_main_branch_remote(remote, repo),
+      error = identity
+    )
+    if (is.character(remote_main)) {
       return(remote_main)
     }
+    remote_cnd <- remote_main
   }
 
+  # Not cached, the remote may become reachable later in the session.
   config_main <- get_main_branch_config(repo)
-  if (length(config_main) > 0) {
-    return(config_main)
+
+  if (is.null(remote_cnd)) {
+    reason <- "No remote named {.val {remote}} exists"
+    parent <- NULL
+  } else if (inherits(remote_cnd, "fledge_error_no_remote_main_branch")) {
+    reason <- "The remote {.val {remote}} does not report a default branch"
+    parent <- NULL
+  } else {
+    reason <- "The remote {.val {remote}} can't be queried"
+    parent <- remote_cnd
   }
 
-  cli::cli_abort(
-    c(
-      x = "Can't determine the main branch.",
-      i = "The remote {.val {remote}} does not report a default branch, and the Git configuration {.field init.defaultBranch} is not set.",
-      i = "Set it with {.code git config init.defaultBranch <branch>}."
+  if (length(config_main) == 0) {
+    cli::cli_abort(
+      c(
+        x = "Can't determine the main branch.",
+        i = paste0(
+          reason,
+          ", and {.field init.defaultBranch} is not set in the local or global Git configuration."
+        ),
+        i = "Set it with {.code git config init.defaultBranch <branch>}."
+      ),
+      parent = parent
     )
-  )
+  }
+
+  if (!is.null(parent)) {
+    cli::cli_warn(
+      c(
+        "!" = paste0(reason, "."),
+        i = "Using the main branch {.val {config_main}} from the Git configuration {.field init.defaultBranch}."
+      ),
+      parent = parent
+    )
+  }
+
+  config_main
 }
 
+# Memoised in .onLoad().
+# Fails if the remote can't be queried or does not report a default branch,
+# so that only a branch that the remote reports is cached.
 get_main_branch_remote <- function(remote, repo) {
-  # The remote may be unreachable or unsupported, the caller then falls back to the configuration.
-  remotes <- tryCatch(
-    gert::git_remote_ls(repo = repo, verbose = FALSE, remote = remote),
-    error = function(e) NULL
-  )
-  if (is.null(remotes)) {
-    return(character())
-  }
+  remotes <- gert::git_remote_ls(repo = repo, verbose = FALSE, remote = remote)
 
   symref <- as.character(remotes$symref[remotes$ref == "HEAD"])
-  basename(symref[!is.na(symref)])
+  remote_main <- basename(symref[!is.na(symref)])
+  if (length(remote_main) == 0) {
+    cli::cli_abort(
+      "The remote {.val {remote}} does not report a default branch.",
+      class = "fledge_error_no_remote_main_branch"
+    )
+  }
+
+  remote_main
 }
 
 get_main_branch_config <- function(repo) {

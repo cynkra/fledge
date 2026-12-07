@@ -1,3 +1,4 @@
 .onLoad <- function(libname, pkgname) {
-  get_main_branch <<- memoise::memoise(get_main_branch)
+  # Only the result from the remote is cached, see get_main_branch().
+  get_main_branch_remote <<- memoise::memoise(get_main_branch_remote)
 }

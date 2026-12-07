@@ -197,9 +197,9 @@
     Code
       get_main_branch(repo)
     Condition
-      Error:
+      Error in `get_main_branch()`:
       x Can't determine the main branch.
-      i The remote "origin" does not report a default branch, and the Git configuration init.defaultBranch is not set.
+      i No remote named "origin" exists, and init.defaultBranch is not set in the local or global Git configuration.
       i Set it with `git config init.defaultBranch <branch>`.
 
 ---
@@ -207,8 +207,8 @@
     Code
       get_main_branch(repo)
     Condition
-      Error:
+      Error in `get_main_branch()`:
       x Can't determine the main branch.
-      i The remote "origin" does not report a default branch, and the Git configuration init.defaultBranch is not set.
+      i The remote "origin" does not report a default branch, and init.defaultBranch is not set in the local or global Git configuration.
       i Set it with `git config init.defaultBranch <branch>`.
 
