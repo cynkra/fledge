@@ -4,7 +4,7 @@ test_that("bump_version() works -- dev", {
   tempdir_remote <- withr::local_tempdir(pattern = "remote")
   create_remote(tempdir_remote)
 
-  use_r("bla")
+  usethis::use_r("bla")
   fast_git_add("R/bla.R")
   gert::git_commit("* Add cool bla.")
 
@@ -46,7 +46,7 @@ test_that("bump_version() works -- dev squash", {
   tempdir_remote <- withr::local_tempdir(pattern = "remote")
   create_remote(tempdir_remote)
 
-  use_r("bla")
+  usethis::use_r("bla")
   fast_git_add("R/bla.R")
   gert::git_commit("* Add cool bla.")
 
@@ -90,7 +90,7 @@ test_that("bump_version() works -- not dev", {
   tempdir_remote <- withr::local_tempdir(pattern = "remote")
   create_remote(tempdir_remote)
 
-  use_r("bla")
+  usethis::use_r("bla")
   fast_git_add("R/bla.R")
   gert::git_commit("* Add cool bla.")
 
@@ -104,7 +104,7 @@ test_that("bump_version() works -- not dev", {
 test_that("bump_version() errors informatively for forbidden notifications", {
   local_demo_project(quiet = TRUE)
 
-  use_r("bla")
+  usethis::use_r("bla")
   fast_git_add("R/bla.R")
   gert::git_commit("* Add cool bla.")
 
@@ -116,7 +116,7 @@ test_that("bump_version() errors informatively for forbidden notifications", {
 test_that("bump_version() errors informatively for wrong branch", {
   local_demo_project(quiet = TRUE)
 
-  use_r("bla")
+  usethis::use_r("bla")
   fast_git_add("R/bla.R")
   gert::git_commit("* Add cool bla.")
 
