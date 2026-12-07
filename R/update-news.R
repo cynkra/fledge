@@ -234,7 +234,7 @@ regroup_news <- function(list) {
   groups <- purrr::map(unique_names, merge_news_group, list)
   groups <- set_names(groups, unique_names)
   # put custom first
-  not_custom <- c(names(conventional_commit_types()), default_type())
+  not_custom <- c(unique(names(conventional_commit_types())), default_type())
   custom_names <- unique_names[!(unique_names %in% not_custom)]
   unique_names <- factor(unique_names, levels = c(custom_names, not_custom))
   groups[order(unique_names)]
@@ -271,9 +271,9 @@ organize_news <- function(news_items) {
   # Order
   types <- names(news_types)
   present_types <- unique(news_items$type)
-  standard_types <- c(names(conventional_commit_types()), "Breaking changes", default_type())
+  standard_types <- c(unique(names(conventional_commit_types())), "Breaking changes", default_type())
   custom_types <- present_types[!(present_types %in% standard_types)]
-  types <- factor(types, levels = c(names(conventional_commit_types()), "Breaking changes", custom_types, default_type()))
+  types <- factor(types, levels = c(unique(names(conventional_commit_types())), "Breaking changes", custom_types, default_type()))
   order <- order(types)
   news_types <- news_types[order]
   purrr::map_chr(news_types, treat_type_items)
