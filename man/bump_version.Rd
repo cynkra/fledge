@@ -56,6 +56,12 @@ if meaningful changes have been made since the last version.
 }
 }
 }
+\details{
+In an interactive session, \code{bump_version()} creates \code{NEWS.md} if it does not exist yet.
+In a non-interactive session, \code{bump_version()} does nothing and returns \code{FALSE}
+if \code{NEWS.md} is missing or does not start with the comment added by fledge,
+unless the \code{FLEDGE_FORCE_NEWS_MD} environment variable is set to a non-empty value.
+}
 \section{Bumped too soon?}{
 
 

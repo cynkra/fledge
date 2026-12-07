@@ -3,6 +3,12 @@
 #' @description
 #' Calls the following functions:
 #'
+#' @details
+#' In an interactive session, `bump_version()` creates `NEWS.md` if it does not exist yet.
+#' In a non-interactive session, `bump_version()` does nothing and returns `FALSE`
+#' if `NEWS.md` is missing or does not start with the comment added by fledge,
+#' unless the `FLEDGE_FORCE_NEWS_MD` environment variable is set to a non-empty value.
+#'
 #' @inheritParams update_version
 #' @inheritParams rlang::args_dots_empty
 #' @param no_change_behavior What to do if there was no change since the last version:
