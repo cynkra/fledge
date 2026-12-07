@@ -60,6 +60,13 @@ The merged text is re-rendered, so hand-edited Markdown may be reformatted, e.g.
 }
 }
 }
+\details{
+\code{bump_version()} creates \code{NEWS.md} if it does not exist yet.
+In a non-interactive session, this happens only if the \code{FLEDGE_FORCE_NEWS_MD} environment variable is set to a non-empty value.
+Otherwise, \code{bump_version()} prints a message and returns \code{FALSE} invisibly
+if \code{NEWS.md} is missing or has no text, such as the comment added by fledge, before its first version header.
+A session also counts as interactive if the \code{FLEDGE_INTERACTIVE} environment variable is set to a non-empty value.
+}
 \section{Bumped too soon?}{
 
 

@@ -161,12 +161,12 @@ old_news_preambles <- function() {
 
 edit_news <- function() {
   local_options(usethis.quiet = TRUE)
-  edit_file(news_path())
+  usethis::edit_file(news_path())
 }
 
 edit_cran_comments <- function() {
   local_options(usethis.quiet = TRUE)
-  edit_file("cran-comments.md")
+  usethis::edit_file("cran-comments.md")
 }
 
 maybe_date <- function(df) {
