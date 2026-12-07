@@ -42,7 +42,7 @@ plan_release <- function(
 
   local_repo()
   check_main_branch("plan_release()")
-  check_only_modified(character())
+  check_clean()
   check_gitignore("cran-comments.md")
   pull_head()
 
@@ -114,7 +114,7 @@ plan_release_impl <- function(which, force) {
   edit_news()
   edit_cran_comments()
 
-  check_only_modified(c("NEWS.md", "cran-comments.md"))
+  check_clean(allowed = c("NEWS.md", "cran-comments.md"))
   gert::git_add(c("NEWS.md", "cran-comments.md"))
   if (nrow(gert::git_status(staged = TRUE)) > 0) {
     gert::git_commit("NEWS and CRAN comments")
@@ -437,7 +437,7 @@ release <- function() {
 }
 
 release_impl <- function() {
-  check_only_modified(character())
+  check_clean()
 
   stopifnot(is_news_consistent())
   stopifnot(is_cran_comments_good())
@@ -538,7 +538,7 @@ post_release <- function() {
 }
 
 post_release_impl <- function() {
-  check_only_modified(c(".Rbuildignore"))
+  check_clean(allowed = ".Rbuildignore")
   # Need PAT for creating GitHub release
   check_gh_pat("repo")
 
@@ -620,7 +620,7 @@ merge_branch <- function(other_branch) {
 }
 
 check_post_release <- function() {
-  check_only_modified(character())
+  check_clean()
   check_cran_branch("post_release()")
 
   # Check that this and the main branch are in sync

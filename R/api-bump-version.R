@@ -43,7 +43,7 @@ bump_version <- function(
     return(invisible(FALSE))
   }
 
-  check_clean(c("DESCRIPTION", news_path))
+  check_clean(forbidden = c("DESCRIPTION", news_path))
 
   local_repo()
 
