@@ -1,3 +1,25 @@
+# Can parse breaking change footers
+
+    [
+      {
+        "description": "Breaking change: add a\n\nBREAKING CHANGE: everything changed",
+        "type": "Features",
+        "breaking": true,
+        "scope": "NA"
+      }
+    ] 
+
+---
+
+    [
+      {
+        "description": "Breaking change: add b\n\nMore details.\n\nBREAKING-CHANGE: everything changed",
+        "type": "Bug fixes",
+        "breaking": true,
+        "scope": "api"
+      }
+    ] 
+
 # Can parse Co-authored-by
 
     Code

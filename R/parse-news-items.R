@@ -178,7 +178,9 @@ parse_conventional_commit <- function(message) {
 
   description <- add_squash_info(description)
 
-  breaking <- grepl("!:", header)
+  # A breaking change is marked with `!` in the header
+  # or with a `BREAKING CHANGE:` or `BREAKING-CHANGE:` footer in the body.
+  breaking <- grepl("!:", header) || grepl("\nBREAKING[ -]CHANGE:", description)
   breaking_prefix <- if (breaking) {
     "Breaking change: "
   } else {

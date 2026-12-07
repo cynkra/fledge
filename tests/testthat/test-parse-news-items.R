@@ -20,6 +20,44 @@ test_that("Can parse conventional commits", {
   expect_snapshot_file("NEWS.md")
 })
 
+test_that("Can parse breaking change footers", {
+  expect_snapshot_tibble(
+    extract_newsworthy_items("feat: add a\n\nBREAKING CHANGE: everything changed")
+  )
+  expect_snapshot_tibble(
+    extract_newsworthy_items("fix(api): add b\n\nMore details.\n\nBREAKING-CHANGE: everything changed")
+  )
+
+  # Same result as before for commits without such a footer
+  expect_false(extract_newsworthy_items("feat: add a\n\nNot a BREAKING CHANGE: nothing changed")$breaking)
+  expect_false(extract_newsworthy_items("feat: BREAKING CHANGE: add a")$breaking)
+  expect_false(extract_newsworthy_items("feat: add a\n\nbreaking change: nothing changed")$breaking)
+  expect_identical(
+    extract_newsworthy_items("feat!: add a\n\nBREAKING CHANGE: everything changed")$description,
+    extract_newsworthy_items("feat: add a\n\nBREAKING CHANGE: everything changed")$description
+  )
+})
+
+test_that("Breaking change footers are listed under breaking changes", {
+  local_fledge_quiet()
+  local_demo_project(quiet = TRUE)
+  commits_df <- tibble::tibble(
+    message = c(
+      "feat: add a\n\nBREAKING CHANGE: everything changed",
+      "feat: add b\n\nReviewed-by: Z"
+    ),
+    merge = c(FALSE, FALSE)
+  )
+
+  local_mocked_bindings(
+    default_commit_range = function() commits_df
+  )
+
+  update_news(which = "minor")
+
+  expect_snapshot_file("NEWS.md", "NEWS-breaking-footer.md")
+})
+
 test_that("Will use commits", {
   local_fledge_quiet()
   local_demo_project(quiet = TRUE)
