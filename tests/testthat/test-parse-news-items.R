@@ -38,6 +38,71 @@ test_that("Can parse breaking change footers", {
   )
 })
 
+test_that("Breaking change footers must be footers", {
+  # Wrapped prose that happens to start a line with the token
+  expect_false(
+    extract_newsworthy_items(
+      "feat: add a\n\nThis is not a\nBREAKING CHANGE: nothing changed"
+    )$breaking
+  )
+  # No blank line before the footer
+  expect_false(
+    extract_newsworthy_items(
+      "feat: add a\nBREAKING CHANGE: everything changed"
+    )$breaking
+  )
+  # No space after the colon
+  expect_false(
+    extract_newsworthy_items(
+      "feat: add a\n\nBREAKING CHANGE:everything changed"
+    )$breaking
+  )
+  # No text after the colon
+  expect_false(
+    extract_newsworthy_items(
+      "feat: add a\n\nBREAKING CHANGE: \n\nMore details."
+    )$breaking
+  )
+
+  # Windows line endings
+  expect_true(
+    extract_newsworthy_items(
+      "feat: add a\r\n\r\nBREAKING CHANGE: everything changed"
+    )$breaking
+  )
+  expect_false(
+    extract_newsworthy_items(
+      "feat: add a\r\nBREAKING CHANGE: everything changed"
+    )$breaking
+  )
+})
+
+test_that("Can parse breaking change footers in PR squash commits", {
+  local_mocked_bindings(
+    harvest_pr_data = function(message) {
+      tibble::tibble(
+        title = "feat: add a",
+        pr_number = "12",
+        issue_numbers = list(character()),
+        external_ctb = NA_character_
+      )
+    }
+  )
+
+  with_footer <- extract_newsworthy_items(
+    "feat: add a (#12)\n\nBREAKING CHANGE: everything changed"
+  )
+  expect_true(with_footer$breaking)
+  expect_identical(with_footer$description, "Breaking change: add a (#12).")
+
+  # Same result as before for squash commits without such a footer
+  without_footer <- extract_newsworthy_items(
+    "feat: add a (#12)\n\nMore details."
+  )
+  expect_false(without_footer$breaking)
+  expect_identical(without_footer$description, "add a (#12).")
+})
+
 test_that("Breaking change footers are listed under breaking changes", {
   local_fledge_quiet()
   local_demo_project(quiet = TRUE)

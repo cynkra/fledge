@@ -160,7 +160,19 @@ is_conventional_commit <- function(message) {
   grepl(conventional_commit_header_pattern(), message)
 }
 
-parse_conventional_commit <- function(message) {
+# A footer as the Conventional Commits 1.0.0 specification defines it:
+# the token starts a line that follows a blank line,
+# and is followed by a colon, a space, and text.
+# The token is case-sensitive.
+has_breaking_change_footer <- function(message) {
+  message <- gsub("\r\n", "\n", message, fixed = TRUE)
+  grepl("\n\nBREAKING[ -]CHANGE: [^[:space:]]", message)
+}
+
+parse_conventional_commit <- function(
+  message,
+  breaking_footer = has_breaking_change_footer(message)
+) {
   type_matches <- regexpr(conventional_commit_header_pattern(), message)
   header <- regmatches(message, type_matches)
 
@@ -180,7 +192,7 @@ parse_conventional_commit <- function(message) {
 
   # A breaking change is marked with `!` in the header
   # or with a `BREAKING CHANGE:` or `BREAKING-CHANGE:` footer in the body.
-  breaking <- grepl("!:", header) || grepl("\nBREAKING[ -]CHANGE:", description)
+  breaking <- grepl("!:", header) || breaking_footer
   breaking_prefix <- if (breaking) {
     "Breaking change: "
   } else {
@@ -268,7 +280,12 @@ parse_merge_commit <- function(message) {
   }
 
   if (is_conventional_commit(title)) {
-    return(parse_conventional_commit(description))
+    # The description of a pull request is built from its title only,
+    # so the footer is looked up in the original message.
+    return(parse_conventional_commit(
+      description,
+      breaking_footer = has_breaking_change_footer(message)
+    ))
   } else {
     return(parse_bullet_commit(description))
   }
