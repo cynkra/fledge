@@ -335,7 +335,7 @@ update_cran_comments <- function(new_version) {
 
   unlink("cran-comments.md")
   local_options(usethis.quiet = TRUE)
-  use_template(
+  usethis::use_template(
     "cran-comments.md",
     package = "fledge",
     data = list(
