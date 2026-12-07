@@ -42,8 +42,14 @@ plan_release <- function(
 
   local_repo()
   check_main_branch("plan_release()")
-  check_only_modified(character())
+  check_clean()
   check_gitignore("cran-comments.md")
+
+  if (fledge_chatty()) {
+    cat(boxx("plan_release", border_style = "double"))
+    cli_h1("1. Updating the main branch")
+  }
+
   pull_head()
 
   check_suggested(
@@ -84,17 +90,13 @@ plan_release_impl <- function(which, force) {
     check_release_branch(new_version)
   }
 
-  if (fledge_chatty()) {
-    cat(boxx("plan_release", border_style = "double"))
-  }
-
   # Begin extension points
   # End extension points
 
   # Don't bump here, want to be compatible with merge queues at some point
 
   if (fledge_chatty()) {
-    cli_h1("1. Creating a release branch and getting ready")
+    cli_h1("2. Creating a release branch and getting ready")
   }
 
   # regroup dev news
@@ -114,14 +116,14 @@ plan_release_impl <- function(which, force) {
   edit_news()
   edit_cran_comments()
 
-  check_only_modified(c("NEWS.md", "cran-comments.md"))
+  check_clean(allowed = c("NEWS.md", "cran-comments.md"))
   gert::git_add(c("NEWS.md", "cran-comments.md"))
   if (nrow(gert::git_status(staged = TRUE)) > 0) {
     gert::git_commit("NEWS and CRAN comments")
   }
 
   if (fledge_chatty()) {
-    cli_h1("2. Opening Pull Request for release branch")
+    cli_h1("3. Opening Pull Request for release branch")
   }
 
   main_branch <- get_main_branch()
@@ -152,7 +154,7 @@ plan_release_impl <- function(which, force) {
     }))
 
     if (fledge_chatty()) {
-      cli_h1("3. User Action Items")
+      cli_h1("4. User Action Items")
       cli_div(theme = list(ul = list(color = "magenta")))
       cli_ul("Check all items in {.file cran-comments.md}.")
       cli_ul("Review {.file NEWS.md}.")
@@ -171,7 +173,7 @@ plan_release_impl <- function(which, force) {
   } else {
     # user action items
     if (fledge_chatty()) {
-      cli_h1("3. User Action Items")
+      cli_h1("4. User Action Items")
       cli_div(theme = list(ul = list(color = "magenta")))
       cli_ul("Run {.run devtools::check_win_devel()}.")
       if (has_src) cli_ul("Run {.run rhub::rhub_check(platforms = rhub::rhub_platforms()$name, branch = '{release_branch}')}.")
@@ -333,7 +335,7 @@ update_cran_comments <- function(new_version) {
 
   unlink("cran-comments.md")
   local_options(usethis.quiet = TRUE)
-  use_template(
+  usethis::use_template(
     "cran-comments.md",
     package = "fledge",
     data = list(
@@ -437,9 +439,10 @@ release <- function() {
 }
 
 release_impl <- function() {
-  check_only_modified(character())
+  check_clean()
 
   stopifnot(is_news_consistent())
+  check_news_version()
   stopifnot(is_cran_comments_good())
 
   # Begin extension points
@@ -463,6 +466,26 @@ is_news_consistent <- function() {
   is_release <- version_is_release(utils::head(headers$version, 3))
   # One entry is fine, zero entries are an error
   length(is_release) > 0 && all(is_release)
+}
+
+check_news_version <- function() {
+  fledgling <- read_fledgling()
+
+  desc_version <- fledgling$version
+  news_version <- get_news_headers(fledgling)$version[[1]]
+
+  # The tag is created from the version in DESCRIPTION, with the notes of the first NEWS.md section.
+  # Comparing parsed versions treats 1.2.3-1 and 1.2.3.1 as equal.
+  if (as.package_version(desc_version) != as.package_version(news_version)) {
+    cli::cli_abort(c(
+      "The version in {.file DESCRIPTION} differs from the version of the first section in {.file NEWS.md}.",
+      x = "{.file DESCRIPTION}: {.val {as.character(desc_version)}}.",
+      x = "{.file NEWS.md}: {.val {as.character(news_version)}}.",
+      i = "Align the versions, then call {.run fledge::release()} again."
+    ))
+  }
+
+  invisible()
 }
 
 get_cran_comments_text <- function() {
@@ -538,7 +561,7 @@ post_release <- function() {
 }
 
 post_release_impl <- function() {
-  check_only_modified(c(".Rbuildignore"))
+  check_clean(allowed = ".Rbuildignore")
   # Need PAT for creating GitHub release
   check_gh_pat("repo")
 
@@ -620,7 +643,7 @@ merge_branch <- function(other_branch) {
 }
 
 check_post_release <- function() {
-  check_only_modified(character())
+  check_clean()
   check_cran_branch("post_release()")
 
   # Check that this and the main branch are in sync

@@ -2,7 +2,7 @@ test_that("tag_version() works", {
   local_fledge_quiet()
   local_demo_project(quiet = TRUE)
 
-  use_r("bla")
+  usethis::use_r("bla")
   fast_git_add("R/bla.R")
   gert::git_commit("* Add cool bla.")
 
@@ -16,7 +16,7 @@ test_that("tag_version() works", {
 
   ## Attempting tagging again ----
   # with a new commit but same version
-  use_r("pof")
+  usethis::use_r("pof")
   fast_git_add("R/pof.R")
   gert::git_commit("* Add cool pof.")
 

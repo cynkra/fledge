@@ -75,7 +75,10 @@ This does the following
     Also creates a tag with a message.
     You can always edit `NEWS.md` and call `finalize_version()` again.
     Both the commit and the tag will be updated.
-*  Other releases: Calls `commit_version()` to commit `DESCRIPTION` and `NEWS.md` without tagging.
+*  `"pre-minor"` and `"pre-major"` releases: Merges the `NEWS.md` sections of all preceding dev versions into one section for the new version.
+    Then calls `finalize_version()`, which commits and creates a tag, like for a `"dev"` release.
+    The merged text is re-rendered, so hand-edited Markdown may be reformatted.
+*  Other releases, including `"pre-patch"`: Calls `commit_version()` to commit `DESCRIPTION` and `NEWS.md` without tagging.
     In this stage, you can edit `NEWS.md` and commit as much as you like.
     The tag is created only after you use `tag_version()` manually.
 

@@ -52,9 +52,20 @@ if meaningful changes have been made since the last version.
 \item Depending on the \code{which} argument:
 \itemize{
 \item If \code{"dev"}, \code{\link[=finalize_version]{finalize_version()}} with \code{push = FALSE}
+\item If \code{"pre-minor"} or \code{"pre-major"},
+the NEWS sections of all preceding dev versions are merged into one section for the new version,
+followed by \code{\link[=finalize_version]{finalize_version()}} with \code{push = FALSE}, which creates a tag as for a dev version.
+The merged text is re-rendered, so hand-edited Markdown may be reformatted, e.g. \code{*} bullets become \code{-}.
 \item Otherwise, \code{\link[=commit_version]{commit_version()}}.
 }
 }
+}
+\details{
+\code{bump_version()} creates \code{NEWS.md} if it does not exist yet.
+In a non-interactive session, this happens only if the \code{FLEDGE_FORCE_NEWS_MD} environment variable is set to a non-empty value.
+Otherwise, \code{bump_version()} prints a message and returns \code{FALSE} invisibly
+if \code{NEWS.md} is missing or has no text, such as the comment added by fledge, before its first version header.
+A session also counts as interactive if the \code{FLEDGE_INTERACTIVE} environment variable is set to a non-empty value.
 }
 \section{Bumped too soon?}{
 
