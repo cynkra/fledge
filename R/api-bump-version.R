@@ -4,10 +4,11 @@
 #' Calls the following functions:
 #'
 #' @details
-#' In an interactive session, `bump_version()` creates `NEWS.md` if it does not exist yet.
-#' In a non-interactive session, `bump_version()` does nothing and returns `FALSE`
-#' if `NEWS.md` is missing or does not start with the comment added by fledge,
-#' unless the `FLEDGE_FORCE_NEWS_MD` environment variable is set to a non-empty value.
+#' `bump_version()` creates `NEWS.md` if it does not exist yet.
+#' In a non-interactive session, this happens only if the `FLEDGE_FORCE_NEWS_MD` environment variable is set to a non-empty value.
+#' Otherwise, `bump_version()` prints a message and returns `FALSE` invisibly
+#' if `NEWS.md` is missing or has no text, such as the comment added by fledge, before its first version header.
+#' A session also counts as interactive if the `FLEDGE_INTERACTIVE` environment variable is set to a non-empty value.
 #'
 #' @inheritParams update_version
 #' @inheritParams rlang::args_dots_empty
