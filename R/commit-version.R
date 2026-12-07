@@ -49,7 +49,10 @@ get_commit_message <- function(version) {
 # Checks the state of the working tree, as reported by `gert::git_status()`.
 # With `forbidden = NULL`, no file other than those in `allowed` may be changed.
 # Otherwise, only the files in `forbidden` are checked, and all others may be changed.
-check_clean <- function(allowed = character(), forbidden = NULL) {
+# The arguments must be named, because the two modes are easy to confuse.
+check_clean <- function(..., allowed = character(), forbidden = NULL) {
+  check_dots_empty()
+
   status <- gert::git_status()
 
   if (is.null(forbidden)) {
