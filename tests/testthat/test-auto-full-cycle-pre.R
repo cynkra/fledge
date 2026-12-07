@@ -10,7 +10,7 @@ test_that("full cycle pre-minor", {
   create_remote(tempdir_remote)
 
   ## some edits ----
-  use_r("bla")
+  usethis::use_r("bla")
   fast_git_add("R/bla.R")
   gert::git_commit("* Add cool bla.")
   local_fledge_quiet()

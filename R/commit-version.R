@@ -46,42 +46,36 @@ get_commit_message <- function(version) {
   paste0("fledge: Bump version to ", version, "\n")
 }
 
-check_clean <- function(forbidden_modifications) {
-  status <- gert::git_status()
-  unexpected <- forbidden_modifications[forbidden_modifications %in% status$file]
+# Checks the state of the working tree, as reported by `gert::git_status()`.
+# With `forbidden = NULL`, no file other than those in `allowed` may be changed.
+# Otherwise, only the files in `forbidden` are checked, and all others may be changed.
+# The arguments must be named, because the two modes are easy to confuse.
+check_clean <- function(..., allowed = character(), forbidden = NULL) {
+  check_dots_empty()
 
-  if (length(unexpected) == 0) {
-    return()
+  status <- gert::git_status()
+
+  if (is.null(forbidden)) {
+    problematic_files <- setdiff(status$file, allowed)
+    nfiles <- length(problematic_files)
+    if (nfiles > 0) {
+      cli_abort(c(
+        x = "Found untracked/unstaged/staged {qty(nfiles)} file{?s} in the git index: {.file {problematic_files}}.",
+        i = "Please commit or discard {qty(nfiles)} {?it/them} and try again."
+      ))
+    }
+    return(invisible())
   }
 
-  unexpected_string <- toString(sprintf("`%s`", unexpected))
-
-  cli::cli_abort(
-    message = c(
+  unexpected <- setdiff(forbidden[forbidden %in% status$file], allowed)
+  if (length(unexpected) > 0) {
+    unexpected_string <- toString(sprintf("`%s`", unexpected))
+    cli_abort(c(
       x = "Unindexed change(s) in {unexpected_string}.",
       i = "Commit the change(s) before running any fledge function again."
-    )
-  )
-}
-
-check_only_modified <- function(allowed_modifications) {
-  status <- gert::git_status()
-  if (!all(status$file %in% allowed_modifications)) {
-    problematic_files <- setdiff(status$file, allowed_modifications)
-    nfiles <- length(problematic_files)
-    cli_abort(c(
-      x = "Found untracked/unstaged/staged {qty(nfiles)} file{?s} in the git index: {.file {problematic_files}}.",
-      i = "Please commit or discard {qty(nfiles)} {?it/them} and try again."
     ))
   }
-}
-
-check_only_staged <- function(allowed_modifications) {
-  staged <- gert::git_status(staged = TRUE)
-  stopifnot(all(staged$status == "modified"))
-
-  modified <- staged$modified
-  stopifnot(all(modified %in% allowed_modifications))
+  invisible()
 }
 
 check_only_staged <- function(allowed_modifications) {

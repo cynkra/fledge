@@ -20,7 +20,7 @@ desc::desc()
 gert::git_remote_list()
 
 # some edits ----
-use_r("bla", open = FALSE)
+usethis::use_r("bla", open = FALSE)
 gert::git_add("R/bla.R")
 gert::git_commit("* Add cool bla.")
 bump_version()
@@ -48,7 +48,7 @@ post_release()
 gert::git_branch_checkout("main")
 
 # some edits, for pre-minor ----
-use_r("blop", open = FALSE)
+usethis::use_r("blop", open = FALSE)
 gert::git_add("R/blop.R")
 gert::git_commit("* Add cool blop.")
 
