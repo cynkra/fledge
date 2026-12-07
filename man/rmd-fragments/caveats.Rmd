@@ -10,5 +10,5 @@ git push origin :vx.y.z.9www
 ```
 
 (where `x.y.z.9www` is the new version) to delete the newly created remote tag.
-This is the reason why {fledge} only tags `"dev"` releases automatically.
+This is the reason why {fledge} only tags `"dev"`, `"pre-minor"` and `"pre-major"` releases automatically.
 Other releases always must be tagged manually with `tag_version()`.

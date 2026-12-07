@@ -113,7 +113,7 @@ It is explicitly not trying to:
   you mark what belongs in `NEWS.md` when you write the commit message, and using fledge is a discipline, a few habits.
 - Take `NEWS.md` away from you:
   you can still edit it by hand, best between [`bump_version()`](https://fledge.cynkra.com/reference/bump_version.html) and `finalize_version(push = TRUE)`.
-- Tag anything beyond `"dev"` releases automatically:
+- Tag anything beyond `"dev"`, `"pre-minor"` and `"pre-major"` releases automatically:
   other releases always must be tagged manually with [`tag_version()`](https://fledge.cynkra.com/reference/tag_version.html).
 - Version projects other than an R package that is version-controlled with git in a dedicated repository.
 
