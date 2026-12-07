@@ -271,3 +271,8 @@ test_that("Can parse PR squash commits - linked issues", {
     )
   })
 })
+
+test_that("Both doc and docs prefixes are mapped to Documentation", {
+  expect_equal(extract_newsworthy_items("doc: explain a")$type, "Documentation")
+  expect_equal(extract_newsworthy_items("docs: explain a")$type, "Documentation")
+})
