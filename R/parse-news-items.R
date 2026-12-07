@@ -161,12 +161,15 @@ is_conventional_commit <- function(message) {
 }
 
 # A footer as the Conventional Commits 1.0.0 specification defines it:
-# the token starts a line that follows a blank line,
+# the token starts a line in the footer block, which follows a blank line,
 # and is followed by a colon, a space, and text.
+# Other footers may precede it in the same block.
 # The token is case-sensitive.
 has_breaking_change_footer <- function(message) {
   message <- gsub("\r\n", "\n", message, fixed = TRUE)
-  grepl("\n\nBREAKING[ -]CHANGE: [^[:space:]]", message)
+  other_footers <- "(?:[A-Za-z][A-Za-z-]*(?:: | #)[^\n]*\n(?:[ \t]+[^\n]*\n)*)*"
+  pattern <- paste0("\n[ \t]*\n", other_footers, "BREAKING[ -]CHANGE: \\S")
+  grepl(pattern, message, perl = TRUE)
 }
 
 parse_conventional_commit <- function(

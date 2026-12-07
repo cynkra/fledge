@@ -64,6 +64,13 @@ test_that("Breaking change footers must be footers", {
     )$breaking
   )
 
+  # Another footer before the token in the same block
+  expect_true(
+    extract_newsworthy_items(
+      "feat: add a\n\nReviewed-by: Z\nBREAKING CHANGE: everything changed"
+    )$breaking
+  )
+
   # Windows line endings
   expect_true(
     extract_newsworthy_items(
