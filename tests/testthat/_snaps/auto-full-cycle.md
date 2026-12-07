@@ -2,7 +2,15 @@
 
     Code
       plan_release("next")
+    Output
+      +------------------+
+      |                  |
+      |   plan_release   |
+      |                  |
+      +------------------+
     Message
+      
+      -- 1. Updating the main branch -------------------------------------------------
       > Pulling main.
       Resetting main to sha
       > Digesting messages from 3 commits.
@@ -23,24 +31,17 @@
       > Creating tag v0.0.0.9001 with tag message derived from 'NEWS.md'.
       > Pushing main.
       > Force-pushing tag v0.0.0.9001.
-    Output
-      +------------------+
-      |                  |
-      |   plan_release   |
-      |                  |
-      +------------------+
-    Message
       
-      -- 1. Creating a release branch and getting ready ------------------------------
+      -- 2. Creating a release branch and getting ready ------------------------------
       > Creating branch cran-0.0.1.
       > Switching to branch cran-0.0.1.
       > Committing changes.
       
-      -- 2. Opening Pull Request for release branch ----------------------------------
+      -- 3. Opening Pull Request for release branch ----------------------------------
       > Pushing cran-0.0.1 to remote origin.
       > Opening pull request with instructions.
       
-      -- 3. User Action Items --------------------------------------------------------
+      -- 4. User Action Items --------------------------------------------------------
       * Run `devtools::check_win_devel()`.
       * Run `urlchecker::url_update()`.
       * Check all items in 'cran-comments.md'.

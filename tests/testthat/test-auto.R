@@ -16,12 +16,12 @@ test_that("merge_dev_news() works", {
 
   withr::local_envvar("FLEDGE_DONT_BOTHER_CRAN_THIS_IS_A_TEST" = "yes-a-test")
 
-  use_r("bla")
+  usethis::use_r("bla")
   fast_git_add("R/bla.R")
   gert::git_commit("* Add cool bla (@someone, #hashtag-test).")
   bump_version()
 
-  use_r("blop")
+  usethis::use_r("blop")
   fast_git_add("R/blop.R")
   gert::git_commit("* Add cool blop.")
   bump_version()

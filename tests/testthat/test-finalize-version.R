@@ -1,7 +1,7 @@
 test_that("finalize_version(push = FALSE)", {
   local_demo_project(quiet = TRUE)
 
-  use_r("bla")
+  usethis::use_r("bla")
   fast_git_add("R/bla.R")
   gert::git_commit("* Ad cool bla.")
 
@@ -29,7 +29,7 @@ test_that("finalize_version(push = TRUE)", {
   tempdir_remote <- withr::local_tempdir(pattern = "remote")
   remote_url <- create_remote(tempdir_remote)
 
-  use_r("bla")
+  usethis::use_r("bla")
   fast_git_add("R/bla.R")
   gert::git_commit("* Ad cool bla.")
 

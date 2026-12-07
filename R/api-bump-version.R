@@ -3,6 +3,13 @@
 #' @description
 #' Calls the following functions:
 #'
+#' @details
+#' `bump_version()` creates `NEWS.md` if it does not exist yet.
+#' In a non-interactive session, this happens only if the `FLEDGE_FORCE_NEWS_MD` environment variable is set to a non-empty value.
+#' Otherwise, `bump_version()` prints a message and returns `FALSE` invisibly
+#' if `NEWS.md` is missing or has no text, such as the comment added by fledge, before its first version header.
+#' A session also counts as interactive if the `FLEDGE_INTERACTIVE` environment variable is set to a non-empty value.
+#'
 #' @inheritParams update_version
 #' @inheritParams rlang::args_dots_empty
 #' @param no_change_behavior What to do if there was no change since the last version:
@@ -43,7 +50,7 @@ bump_version <- function(
     return(invisible(FALSE))
   }
 
-  check_clean(c("DESCRIPTION", news_path))
+  check_clean(forbidden = c("DESCRIPTION", news_path))
 
   local_repo()
 
