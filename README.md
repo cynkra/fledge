@@ -162,6 +162,7 @@ you might enjoy loading fledge in your [.Rprofile](https://rstats.wtf/r-startup.
 - If your package...
 
   - is brand-new, remember to run [`fledge::bump_version()`](https://fledge.cynkra.com/reference/bump_version.html) regularly.
+    In an interactive session, the first call creates `NEWS.md` if it does not exist yet.
   - has already undergone some development, it is not too late to jump on the train!
     Run [`fledge::bump_version()`](https://fledge.cynkra.com/reference/bump_version.html) and then [`fledge::finalize_version()`](https://fledge.cynkra.com/reference/finalize_version.html).
 
