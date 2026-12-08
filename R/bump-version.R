@@ -49,6 +49,15 @@ bump_version_impl <- function(fledgeling,
     write_fledgling(out)
     #'     - If `"dev"`, [finalize_version()] with `push = FALSE`
     finalize_version_impl(push = FALSE, suggest_finalize = edit)
+  } else if (which %in% c("pre-minor", "pre-major")) {
+    #'     - If `"pre-minor"` or `"pre-major"`,
+    #'       the NEWS sections of all preceding dev versions are merged into one section for the new version,
+    #'       followed by [finalize_version()] with `push = FALSE`, which creates a tag as for a dev version.
+    #'       The merged text is re-rendered, so hand-edited Markdown may be reformatted, e.g. `*` bullets become `-`.
+    # FIXME: Cleaner API, perhaps put merge_dev_news() back into update_news_impl()
+    out <- merge_dev_news(out, as.character(out$version))
+    write_fledgling(out)
+    finalize_version_impl(push = FALSE, suggest_finalize = edit)
   } else {
     write_fledgling(out)
     #'     - Otherwise, [commit_version()].

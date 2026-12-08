@@ -150,6 +150,52 @@
       
       * Convert the change log in 'NEWS.md' to release notes.
 
+# bump_version() works -- pre-minor
+
+    Code
+      bump_version(which = "pre-minor")
+    Message
+      > Digesting messages from 1 commits.
+      v Found 1 NEWS-worthy entry.
+      
+      -- Updating NEWS --
+      
+      > Adding new entries to 'NEWS.md'.
+      
+      -- Updating Version --
+      
+      v Package version bumped to 0.0.99.9900.
+      > Added header to 'NEWS.md'.
+      > Committing changes.
+      
+      -- Tagging Version --
+      
+      > Creating tag v0.0.99.9900 with tag message derived from 'NEWS.md'.
+      ! Run `fledge::finalize_version(push = TRUE)`.
+
+# bump_version() works -- pre-major
+
+    Code
+      bump_version(which = "pre-major")
+    Message
+      > Digesting messages from 1 commits.
+      v Found 1 NEWS-worthy entry.
+      
+      -- Updating NEWS --
+      
+      > Adding new entries to 'NEWS.md'.
+      
+      -- Updating Version --
+      
+      v Package version bumped to 0.99.99.9900.
+      > Added header to 'NEWS.md'.
+      > Committing changes.
+      
+      -- Tagging Version --
+      
+      > Creating tag v0.99.99.9900 with tag message derived from 'NEWS.md'.
+      ! Run `fledge::finalize_version(push = TRUE)`.
+
 # bump_version() errors informatively for forbidden notifications
 
     Code

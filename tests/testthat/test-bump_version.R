@@ -101,6 +101,76 @@ test_that("bump_version() works -- not dev", {
   expect_snapshot_file("NEWS.md", "NEWS-nondev.md", compare = compare_file_text)
 })
 
+test_that("bump_version() works -- pre-minor", {
+  local_demo_project(quiet = TRUE)
+
+  tempdir_remote <- withr::local_tempdir(pattern = "remote")
+  create_remote(tempdir_remote)
+
+  usethis::use_r("bla")
+  fast_git_add("R/bla.R")
+  gert::git_commit("feat: Add cool bla.")
+
+  local({
+    local_fledge_quiet()
+    bump_version()
+  })
+  expect_equal(as.character(desc::desc_get_version()), "0.0.0.9001")
+
+  usethis::use_r("blop")
+  fast_git_add("R/blop.R")
+  gert::git_commit("fix: Fix blop.")
+
+  expect_snapshot(bump_version(which = "pre-minor"))
+
+  # Version is bumped, committed, and tagged like a dev version
+  expect_equal(as.character(desc::desc_get_version()), "0.0.99.9900")
+  expect_equal(get_last_version_tag()[["name"]], "v0.0.99.9900")
+  expect_equal(nrow(gert::git_status()), 0)
+
+  # Sections of all preceding dev versions are merged into one
+  expect_equal(
+    grep("^# ", readLines("NEWS.md"), value = TRUE),
+    "# tea 0.0.99.9900"
+  )
+  expect_snapshot_file("NEWS.md", "NEWS-pre-minor.md", compare = compare_file_text)
+})
+
+test_that("bump_version() works -- pre-major", {
+  local_demo_project(quiet = TRUE)
+
+  tempdir_remote <- withr::local_tempdir(pattern = "remote")
+  create_remote(tempdir_remote)
+
+  usethis::use_r("bla")
+  fast_git_add("R/bla.R")
+  gert::git_commit("feat: Add cool bla.")
+
+  local({
+    local_fledge_quiet()
+    bump_version()
+  })
+  expect_equal(as.character(desc::desc_get_version()), "0.0.0.9001")
+
+  usethis::use_r("blop")
+  fast_git_add("R/blop.R")
+  gert::git_commit("fix: Fix blop.")
+
+  expect_snapshot(bump_version(which = "pre-major"))
+
+  # Version is bumped, committed, and tagged like a dev version
+  expect_equal(as.character(desc::desc_get_version()), "0.99.99.9900")
+  expect_equal(get_last_version_tag()[["name"]], "v0.99.99.9900")
+  expect_equal(nrow(gert::git_status()), 0)
+
+  # Sections of all preceding dev versions are merged into one
+  expect_equal(
+    grep("^# ", readLines("NEWS.md"), value = TRUE),
+    "# tea 0.99.99.9900"
+  )
+  expect_snapshot_file("NEWS.md", "NEWS-pre-major.md", compare = compare_file_text)
+})
+
 test_that("bump_version() errors informatively for forbidden notifications", {
   local_demo_project(quiet = TRUE)
 
