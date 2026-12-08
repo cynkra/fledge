@@ -3,7 +3,7 @@
     Code
       plan_release()
     Condition
-      Error in `check_only_modified()`:
+      Error in `check_clean()`:
       x Found untracked/unstaged/staged file in the git index: 'R/'.
       i Please commit or discard it and try again.
 
