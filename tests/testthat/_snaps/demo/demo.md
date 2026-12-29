@@ -33,7 +33,7 @@ A real project will live somewhere in your home directory.
 The `usethis::create_package()` function sets up a package project ready for development.
 
 
-```r
+``` r
 pkg <- usethis::create_package("tea")
 ```
 
@@ -48,14 +48,14 @@ For this demo, we manually set the active project.
 
 
 
-```r
+``` r
 usethis::proj_set()
 ```
 
 The infrastructure files and directories that comprise a minimal R package are created:
 
 
-```r
+``` r
 fs::dir_ls()
 ## DESCRIPTION NAMESPACE   R           tea.Rproj
 ```
@@ -68,20 +68,20 @@ We achieved this with gert code.
 You could use `usethis::use_git()` function that creates an initial commit, and the repository is in a clean state.
 
 
-```r
+``` r
 # Number of commits until now
 nrow(gert::git_log())
 ## [1] 1
 # Anything staged?
 gert::git_status()
 ## # A tibble: 0 x 3
-## # ... with 3 variables: file <chr>, status <chr>, staged <lgl>
+## # i 3 variables: file <chr>, status <chr>, staged <lgl>
 ```
 
 For working in branches, it is recommended to turn off fast-forward merging:
 
 
-```r
+``` r
 gert::git_config_set("merge.ff", "false")
 # gert::git_config_global_set("merge.ff", "false") # to set globally
 ```
@@ -98,11 +98,11 @@ We create two functions to show the contents and tags of the remote.
 In real life, you'd probably simply browse the GitHub interface for instance!
 
 
-```r
+``` r
 show_files <- function(remote_url) {
   tempdir_remote <- withr::local_tempdir(pattern = "remote")
   withr::with_dir(tempdir_remote, {
-    repo <- gert::git_clone(remote_url)  
+    repo <- gert::git_clone(remote_url)
     suppressMessages(gert::git_branch_checkout("main", force = TRUE, repo = "remote"))
     fs::dir_ls("remote", recurse = TRUE)
   })
@@ -113,7 +113,7 @@ show_files(remote_url)
 show_tags <- function(remote_url) {
   tempdir_remote <- withr::local_tempdir(pattern = "remote")
   withr::with_dir(tempdir_remote, {
-    gert::git_clone(remote_url)  
+    gert::git_clone(remote_url)
     # Only show name and ref
     gert::git_tag_list(repo = "remote")[, c("name", "ref")]
   })
@@ -125,18 +125,18 @@ show_tags <- function(remote_url) {
 An initial NEWS file can be created with `usethis::use_news_md()`.
 
 
-```r
+``` r
 usethis::use_news_md()
-## v Writing 'NEWS.md'
+## v Writing 'NEWS.md'.
 ```
 
 Let's take a look at the contents:
 
 
-```r
+``` r
 news <- readLines(usethis::proj_path("NEWS.md"))
 cat(news, sep = "\n")
-## # tea 0.0.0.9000
+## # tea (development version)
 ## 
 ## * Added a `NEWS.md` file to track changes to the package.
 ```
@@ -144,14 +144,14 @@ cat(news, sep = "\n")
 This file needs to be tracked by Git:
 
 
-```r
+``` r
 gert::git_add("NEWS.md")
 gert::git_commit("Initial NEWS.md .")
 gert::git_push(remote = "origin")
 ```
 
 
-```r
+``` r
 show_files(remote_url)
 ## remote/DESCRIPTION remote/NAMESPACE   remote/NEWS.md     remote/tea.Rproj
 ```
@@ -168,10 +168,9 @@ Now we start coding in the functionality for the package.
 We start by creating the new R file called `cup.R` and adding code (well only a comment).
 
 
-```r
+``` r
 usethis::use_r("cup")
-## * Edit 'R/cup.R'
-## * Call `use_test()` to create a matching test file
+## [ ] Edit 'R/cup.R'.
 writeLines("# cup", "R/cup.R")
 ```
 
@@ -187,14 +186,14 @@ It does not matter how and where you type the commit message (gert in R, RStudio
 What's important is the content of the commit message.
 
 
-```r
+``` r
 gert::git_add("R/cup.R")
 gert::git_commit("- New cup_of_tea() function makes it easy to drink a cup of tee.")
 gert::git_push()
 ```
 
 
-```r
+``` r
 show_files(remote_url)
 ## remote/DESCRIPTION remote/NAMESPACE   remote/NEWS.md     remote/R           
 ## remote/R/cup.R     remote/tea.Rproj
@@ -205,14 +204,14 @@ show_files(remote_url)
 The code in `cup.R` warrants a test (at least it would if it were actual code!):
 
 
-```r
+``` r
 usethis::use_test("cup")
-## v Adding 'testthat' to Suggests field in DESCRIPTION
-## v Setting Config/testthat/edition field in DESCRIPTION to '3'
-## v Creating 'tests/testthat/'
-## v Writing 'tests/testthat.R'
-## v Writing 'tests/testthat/test-cup.R'
-## * Edit 'tests/testthat/test-cup.R'
+## v Adding testthat to 'Suggests' field in DESCRIPTION.
+## v Adding "3" to 'Config/testthat/edition'.
+## v Creating 'tests/testthat/'.
+## v Writing 'tests/testthat.R'.
+## v Writing 'tests/testthat/test-cup.R'.
+## [ ] Edit 'tests/testthat/test-cup.R'.
 cat(readLines("tests/testthat/test-cup.R"), sep = "\n")
 ## test_that("multiplication works", {
 ##   expect_equal(2 * 2, 4)
@@ -223,7 +222,7 @@ In a real project we would substitute the testing code from the template by real
 In this demo we commit straight away, **again with a bulleted message**.
 
 
-```r
+``` r
 gert::git_add("DESCRIPTION")
 gert::git_add("tests/testthat.R")
 gert::git_add("tests/testthat/test-cup.R")
@@ -232,7 +231,7 @@ gert::git_push()
 ```
 
 
-```r
+``` r
 show_files(remote_url)
 ## remote/DESCRIPTION               remote/NAMESPACE                 
 ## remote/NEWS.md                   remote/R                         
@@ -247,7 +246,7 @@ Let us look at the commit history until now.
 You might use any Git tool you want to consult it, we use gert.
 
 
-```r
+``` r
 # Only show number of files, messages
 knitr::kable(gert::git_log()[-(1:3)])
 ```
@@ -261,6 +260,8 @@ knitr::kable(gert::git_log()[-(1:3)])
 |     1|FALSE |Initial NEWS.md .                                                |
 |     5|FALSE |First commit                                                     |
 
+
+
 We have two "bulletted" messages which for fledge means two NEWS-worthy messages.
 
 Let us update `NEWS.md`!
@@ -270,7 +271,7 @@ We use `fledge0::bump_version()` to assign a new dev version number to the packa
 The current version number of our package is 0.0.0.9000.
 
 
-```r
+``` r
 fledge0::bump_version()
 ## > Scraping 4 commit messages.
 ## v Found 2 NEWS-worthy entries.
@@ -290,7 +291,7 @@ fledge0::bump_version()
 ## -- Tagging Version --
 ## 
 ## > Creating tag v0.0.0.9001 with tag message derived from 'NEWS.md'.
-## * Edit 'NEWS.md'
+## [ ] Edit 'NEWS.md'.
 ## ! Call `fledge0::finalize_version(push = TRUE)`.
 ## NULL
 ```
@@ -308,18 +309,18 @@ If you have pushed or edited code in the meantime, it's too late -- just continu
 Let us see what `NEWS.md` looks like after that bump.
 
 
-```r
+``` r
 news <- readLines("NEWS.md")
 cat(news, sep = "\n")
 ## <!-- NEWS.md is maintained by https://cynkra.github.io/fledge, do not edit -->
 ## 
-## # tea 0.0.0.9001
+## # tea 0.0.0.9001 (NA)
 ## 
 ## - Add tests for cup of tea.
 ## - New cup_of_tea() function makes it easy to drink a cup of tee.
 ## 
 ## 
-## # tea 0.0.0.9000
+## # tea (development version)
 ## 
 ## * Added a `NEWS.md` file to track changes to the package.
 ```
@@ -333,18 +334,18 @@ The fledge package adds a comment about not editing `NEWS.md` by hand to `NEWS.m
 Let's fix the typo, which you'd do by hand.
 
 
-```r
+``` r
 news <- gsub("tee", "tea", news)
 cat(news, sep = "\n")
 ## <!-- NEWS.md is maintained by https://cynkra.github.io/fledge, do not edit -->
 ## 
-## # tea 0.0.0.9001
+## # tea 0.0.0.9001 (NA)
 ## 
 ## - Add tests for cup of tea.
 ## - New cup_of_tea() function makes it easy to drink a cup of tea.
 ## 
 ## 
-## # tea 0.0.0.9000
+## # tea (development version)
 ## 
 ## * Added a `NEWS.md` file to track changes to the package.
 writeLines(news, "NEWS.md")
@@ -365,10 +366,10 @@ It should be called when `NEWS.md` is manually updated.
 Note that it should be called after `fledge0::bump_version()`, an error is raised if another commit has been added after that.
 
 
-```r
+``` r
 show_tags(remote_url)
 ## # A tibble: 0 x 2
-## # ... with 2 variables: name <chr>, ref <chr>
+## # i 2 variables: name <chr>, ref <chr>
 fledge0::finalize_version(push = TRUE)
 ## > Resetting to previous commit.
 ## > Committing changes.
@@ -389,18 +390,18 @@ show_tags(remote_url)
 Let's look at NEWS.md now:
 
 
-```r
+``` r
 news <- readLines("NEWS.md")
 cat(news, sep = "\n")
 ## <!-- NEWS.md is maintained by https://cynkra.github.io/fledge, do not edit -->
 ## 
-## # tea 0.0.0.9001
+## # tea 0.0.0.9001 (NA)
 ## 
 ## - Add tests for cup of tea.
 ## - New cup_of_tea() function makes it easy to drink a cup of tea.
 ## 
 ## 
-## # tea 0.0.0.9000
+## # tea (development version)
 ## 
 ## * Added a `NEWS.md` file to track changes to the package.
 ```
@@ -416,7 +417,7 @@ This requires changes to the code, and perhaps a new test.
 We create a branch (whose name starts with a "f" for "feature") and switch to this branch to implement this.
 
 
-```r
+``` r
 gert::git_branch_create("f-bowl", checkout = TRUE)
 ```
 
@@ -426,29 +427,28 @@ These commit messages do not need to be formatted specially, because {fledge} wi
 This time we write the tests first, test-driven development.
 
 
-```r
+``` r
 usethis::use_test("bowl")
-## v Writing 'tests/testthat/test-bowl.R'
-## * Edit 'tests/testthat/test-bowl.R'
+## v Writing 'tests/testthat/test-bowl.R'.
+## [ ] Edit 'tests/testthat/test-bowl.R'.
 ```
 
 
-```r
+``` r
 gert::git_add("tests/testthat/test-bowl.R")
 gert::git_commit("Add bowl tests.")
 ```
 
 
 
-```r
+``` r
 usethis::use_r("bowl")
-## * Edit 'R/bowl.R'
-## * Call `use_test()` to create a matching test file
+## [ ] Edit 'R/bowl.R'.
 writeLines("# bowl of tea", "R/bowl.R")
 ```
 
 
-```r
+``` r
 gert::git_add("R/bowl.R")
 gert::git_commit("Add bowl implementation.")
 ```
@@ -461,7 +461,7 @@ You might be used to doing the merges on a remote (e.g. GitHub pull requests) bu
 Earlier, we set the `merge.ff` config option to `"false"` to achieve this.
 
 
-```r
+``` r
 gert::git_branch_checkout("main")
 gert::git_merge("f-bowl", commit = FALSE)
 ## Merge was not committed due to merge conflict(s). Please fix and run git_commit() or git_merge_abort()
@@ -473,7 +473,7 @@ The same strategy can be used when merging a pull/merge/... request on GitHub, G
 Now that we have added bowl support to our package, it is time to bump the version again.
 
 
-```r
+``` r
 fledge0::bump_version()
 ## > Scraping 2 commit messages.
 ## v Found 1 NEWS-worthy entries.
@@ -491,7 +491,7 @@ fledge0::bump_version()
 ## -- Tagging Version --
 ## 
 ## > Creating tag v0.0.0.9002 with tag message derived from 'NEWS.md'.
-## * Edit 'NEWS.md'
+## [ ] Edit 'NEWS.md'.
 ## ! Call `fledge0::finalize_version(push = TRUE)`.
 ## NULL
 news <- readLines("NEWS.md")
@@ -503,13 +503,13 @@ writeLines(news)
 ## - New bowl_of_tea() function makes it easy to drink a bowl of tea.
 ## 
 ## 
-## # tea 0.0.0.9001
+## # tea 0.0.0.9001 (NA)
 ## 
 ## - Add tests for cup of tea.
 ## - New cup_of_tea() function makes it easy to drink a cup of tea.
 ## 
 ## 
-## # tea 0.0.0.9000
+## # tea (development version)
 ## 
 ## * Added a `NEWS.md` file to track changes to the package.
 fledge0::finalize_version(push = TRUE)
@@ -539,7 +539,7 @@ We wish to release this package as a patch and so we use `fledge0::bump_version(
 Other values for the arguments are "dev" (default), "minor" and "major".
 
 
-```r
+``` r
 fledge0::bump_version("patch")
 ## > Scraping 1 commit messages.
 ## v Found 1 NEWS-worthy entries.
@@ -554,7 +554,7 @@ fledge0::bump_version("patch")
 ## > Adding header to 'NEWS.md'.
 ## > Committing changes.
 ## i Preparing package for release (CRAN or otherwise).
-## * Edit 'NEWS.md'
+## [ ] Edit 'NEWS.md'.
 ## ! Convert the change log in 'NEWS.md' to release notes.
 ## ! After CRAN release, call `fledge0::tag_version()` and
 ## `fledge0::bump_version()` to re-enter development mode
@@ -567,7 +567,7 @@ This updates the version of our package to 0.0.1.
 We review the `NEWS.md` that were generated by {fledge}:
 
 
-```r
+``` r
 news <- readLines("NEWS.md")
 cat(news, sep = "\n")
 ## <!-- NEWS.md is maintained by https://cynkra.github.io/fledge, do not edit -->
@@ -582,13 +582,13 @@ cat(news, sep = "\n")
 ## - New bowl_of_tea() function makes it easy to drink a bowl of tea.
 ## 
 ## 
-## # tea 0.0.0.9001
+## # tea 0.0.0.9001 (NA)
 ## 
 ## - Add tests for cup of tea.
 ## - New cup_of_tea() function makes it easy to drink a cup of tea.
 ## 
 ## 
-## # tea 0.0.0.9000
+## # tea (development version)
 ## 
 ## * Added a `NEWS.md` file to track changes to the package.
 ```
@@ -615,7 +615,7 @@ At this stage, {fledge} can help to tag the released version and create a new ve
 It is now the time to tag the released version using the `fledge0::tag_version()` function.
 
 
-```r
+``` r
 fledge0::tag_version()
 ## 
 ## -- Tagging Version --
@@ -642,7 +642,7 @@ We will now make the package ready for future development.
 The `fledge0::bump_version()` takes care of it.
 
 
-```r
+``` r
 fledge0::bump_version()
 ## > Scraping 1 commit messages.
 ## v Found 1 NEWS-worthy entries.
@@ -660,7 +660,7 @@ fledge0::bump_version()
 ## -- Tagging Version --
 ## 
 ## > Creating tag v0.0.1.9000 with tag message derived from 'NEWS.md'.
-## * Edit 'NEWS.md'
+## [ ] Edit 'NEWS.md'.
 ## ! Call `fledge0::finalize_version(push = TRUE)`.
 ## NULL
 news <- readLines("NEWS.md")
@@ -672,6 +672,6 @@ Happy development, and happy smooth filling of the changelog!
 
 
 
-```r
+``` r
 unlink(parent_dir, recursive = TRUE)
 ```
