@@ -4,6 +4,7 @@
 
 > **Note:** fledge0 is the frozen CRAN 0.1.4 line of fledge, kept installable under another name.
 > It receives no new features; development continues in [fledge](https://github.com/cynkra/fledge).
+> The badges and the links to the documentation site below describe the current development line, not this one.
 > Install it with
 > `install.packages("fledge0", repos = c("https://cynkra.r-universe.dev", "https://cloud.r-project.org"))`.
 
@@ -57,7 +58,7 @@ For informative commit messages refer to the [Tidyverse style guide](https://sty
 
 - Run [`fledge0::finalize_version()`](https://rdrr.io/pkg/fledge/man/finalize_version.html) if you add to edit `NEWS.md` manually e.g. if you made a typo or are not happy with a phrasing after thinking about it. Even if you edit a lot, what’s been written in by fledge is still a good place-holder.
 
-- Follow the recommended steps at release (see `vignette("fledge")` usage section).
+- Follow the recommended steps at release (see `vignette("fledge", package = "fledge0")` usage section).
 
 These habits are worth learning!
 
@@ -96,4 +97,4 @@ If you are used to making workflow packages (e.g. [devtools](https://usethis.r-
 
 ## How to get started?
 
-Check out the general vignette `vignette("fledge")`, and for the whole game, the demo vignette `vignette("demo")`. Feel free to [ask us questions](https://github.com/cynkra/fledge/discussions)!
+Check out the general vignette `vignette("fledge", package = "fledge0")`, and for the whole game, the demo vignette `vignette("demo", package = "fledge0")`. Feel free to [ask us questions](https://github.com/cynkra/fledge/discussions)!
