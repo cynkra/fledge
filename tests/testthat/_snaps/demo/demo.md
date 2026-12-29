@@ -265,13 +265,13 @@ We have two "bulletted" messages which for fledge means two NEWS-worthy messages
 
 Let us update `NEWS.md`!
 
-We use `fledge::bump_version()` to assign a new dev version number to the package and also update `NEWS.md`.
+We use `fledge0::bump_version()` to assign a new dev version number to the package and also update `NEWS.md`.
 
 The current version number of our package is 0.0.0.9000.
 
 
 ```r
-fledge::bump_version()
+fledge0::bump_version()
 ## > Scraping 4 commit messages.
 ## v Found 2 NEWS-worthy entries.
 ## 
@@ -291,14 +291,14 @@ fledge::bump_version()
 ## 
 ## > Creating tag v0.0.0.9001 with tag message derived from 'NEWS.md'.
 ## * Edit 'NEWS.md'
-## ! Call `fledge::finalize_version(push = TRUE)`.
+## ! Call `fledge0::finalize_version(push = TRUE)`.
 ## NULL
 ```
 
 The new version number is 0.0.0.9001.
 
 :::{.alert .alert-info}
-If you run `fledge::bump_version()` too early by mistake (e.g. you wanted to do one more code edit), you can run `fledge::unbump_version()`!
+If you run `fledge0::bump_version()` too early by mistake (e.g. you wanted to do one more code edit), you can run `fledge0::unbump_version()`!
 This should happen immediately after bumping.
 If you have pushed or edited code in the meantime, it's too late -- just continue and assign a new version when you are done with the edits.
 :::
@@ -357,19 +357,19 @@ This does not affect the original commit message, only `NEWS.md`.
 
 
 :::{.alert .alert-warning}
-After tweaking `NEWS.md`, it is important to use `fledge::finalize_version()` and not to commit manually.
+After tweaking `NEWS.md`, it is important to use `fledge0::finalize_version()` and not to commit manually.
 :::
 
-Using `fledge::finalize_version()` instead of committing manually ensures that the tag is set to the correct version in spite of the `NEWS.md` update.
+Using `fledge0::finalize_version()` instead of committing manually ensures that the tag is set to the correct version in spite of the `NEWS.md` update.
 It should be called when `NEWS.md` is manually updated.
-Note that it should be called after `fledge::bump_version()`, an error is raised if another commit has been added after that.
+Note that it should be called after `fledge0::bump_version()`, an error is raised if another commit has been added after that.
 
 
 ```r
 show_tags(remote_url)
 ## # A tibble: 0 x 2
 ## # ... with 2 variables: name <chr>, ref <chr>
-fledge::finalize_version(push = TRUE)
+fledge0::finalize_version(push = TRUE)
 ## > Resetting to previous commit.
 ## > Committing changes.
 ## 
@@ -474,7 +474,7 @@ Now that we have added bowl support to our package, it is time to bump the versi
 
 
 ```r
-fledge::bump_version()
+fledge0::bump_version()
 ## > Scraping 2 commit messages.
 ## v Found 1 NEWS-worthy entries.
 ## 
@@ -492,7 +492,7 @@ fledge::bump_version()
 ## 
 ## > Creating tag v0.0.0.9002 with tag message derived from 'NEWS.md'.
 ## * Edit 'NEWS.md'
-## ! Call `fledge::finalize_version(push = TRUE)`.
+## ! Call `fledge0::finalize_version(push = TRUE)`.
 ## NULL
 news <- readLines("NEWS.md")
 writeLines(news)
@@ -512,7 +512,7 @@ writeLines(news)
 ## # tea 0.0.0.9000
 ## 
 ## * Added a `NEWS.md` file to track changes to the package.
-fledge::finalize_version(push = TRUE)
+fledge0::finalize_version(push = TRUE)
 ## > Resetting to previous commit.
 ## > Committing changes.
 ## 
@@ -535,12 +535,12 @@ A difference between publishing on CRAN and publishing on GitHub is that there's
 
 ### Bump version for release
 
-We wish to release this package as a patch and so we use `fledge::bump_version()` with the "patch" argument.
+We wish to release this package as a patch and so we use `fledge0::bump_version()` with the "patch" argument.
 Other values for the arguments are "dev" (default), "minor" and "major".
 
 
 ```r
-fledge::bump_version("patch")
+fledge0::bump_version("patch")
 ## > Scraping 1 commit messages.
 ## v Found 1 NEWS-worthy entries.
 ## 
@@ -556,8 +556,8 @@ fledge::bump_version("patch")
 ## i Preparing package for release (CRAN or otherwise).
 ## * Edit 'NEWS.md'
 ## ! Convert the change log in 'NEWS.md' to release notes.
-## ! After CRAN release, call `fledge::tag_version()` and
-## `fledge::bump_version()` to re-enter development mode
+## ! After CRAN release, call `fledge0::tag_version()` and
+## `fledge0::bump_version()` to re-enter development mode
 ```
 
 This updates the version of our package to 0.0.1.
@@ -612,11 +612,11 @@ At this stage, {fledge} can help to tag the released version and create a new ve
 
 ### Tag version
 
-It is now the time to tag the released version using the `fledge::tag_version()` function.
+It is now the time to tag the released version using the `fledge0::tag_version()` function.
 
 
 ```r
-fledge::tag_version()
+fledge0::tag_version()
 ## 
 ## -- Tagging Version --
 ## 
@@ -639,11 +639,11 @@ You need to submit the draft release from the GitHub release page.
 ### Restart development
 
 We will now make the package ready for future development.
-The `fledge::bump_version()` takes care of it.
+The `fledge0::bump_version()` takes care of it.
 
 
 ```r
-fledge::bump_version()
+fledge0::bump_version()
 ## > Scraping 1 commit messages.
 ## v Found 1 NEWS-worthy entries.
 ## 
@@ -661,7 +661,7 @@ fledge::bump_version()
 ## 
 ## > Creating tag v0.0.1.9000 with tag message derived from 'NEWS.md'.
 ## * Edit 'NEWS.md'
-## ! Call `fledge::finalize_version(push = TRUE)`.
+## ! Call `fledge0::finalize_version(push = TRUE)`.
 ## NULL
 news <- readLines("NEWS.md")
 ```

@@ -12,7 +12,12 @@ knitr::opts_chunk$set(
   out.width = "100%"
 )
 ```
-# fledge
+# fledge0
+
+> **Note:** fledge0 is the frozen CRAN 0.1.4 line of fledge, kept installable under another name.
+> It receives no new features; development continues in [fledge](https://github.com/cynkra/fledge).
+> Install it with
+> `install.packages("fledge0", repos = c("https://cynkra.r-universe.dev", "https://cloud.r-project.org"))`.
 
 > Smoother change tracking and versioning for R packages.
 

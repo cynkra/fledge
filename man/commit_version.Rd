@@ -27,8 +27,8 @@ with_demo_project({
   gert::git_add("R/cool-function.R")
   gert::git_commit("- Add cool function.")
   # Bump version with fledge.
-  fledge::bump_version()
+  fledge0::bump_version()
   desc::desc_add_author(given = "Jane", family = "Doe", role = "ctb")
-  fledge::commit_version()
+  fledge0::commit_version()
 })
 }

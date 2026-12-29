@@ -28,10 +28,10 @@ with_demo_project({
   gert::git_add("R/cool-function.R")
   gert::git_commit("- Add cool function.")
   # Bump version with fledge.
-  fledge::bump_version()
+  fledge0::bump_version()
   # Oh no, we forgot to also add the awesome function for that version!
   # UNBUMP
-  fledge::unbump_version()
+  fledge0::unbump_version()
   # Add a new R file.
   usethis::use_r("awesome-function", open = FALSE)
   # Pretend we added awesome code inside it.
@@ -39,7 +39,7 @@ with_demo_project({
   gert::git_add("R/awesome-function.R")
   gert::git_commit("- Add awesome function.")
   # Bump version with fledge.
-  fledge::bump_version()
+  fledge0::bump_version()
   #'
 })
 }

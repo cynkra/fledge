@@ -1,5 +1,6 @@
-Package: fledge
-Title: Smoother Change Tracking and Versioning for R Packages
+Package: fledge0
+Title: Smoother Change Tracking and Versioning for R Packages (Frozen
+    0.1.4 Line)
 Version: 0.1.4
 Date: 2025-11-30
 Authors@R: 
@@ -20,6 +21,8 @@ Authors@R:
              comment = c(ORCID = "0000-0002-2815-0399")))
 Description: Streamlines the process of updating changelogs (NEWS.md)
     and versioning R packages developed in git repositories.
+    This is the frozen CRAN 0.1.4 line of the 'fledge' package,
+    kept installable under another name.
 License: GPL-3
 URL: https://fledge.cynkra.com/,
     https://github.com/cynkra/fledge

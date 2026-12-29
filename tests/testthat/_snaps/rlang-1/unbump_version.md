@@ -19,7 +19,7 @@
       -- Tagging Version --
       
       > Creating tag v0.0.0.9001 with tag message derived from 'NEWS.md'.
-      ! Call `fledge::finalize_version()`.
+      ! Call `fledge0::finalize_version()`.
     Output
       NULL
     Code
@@ -60,7 +60,7 @@
       -- Tagging Version --
       
       > Creating tag v0.0.0.9001 with tag message derived from 'NEWS.md'.
-      ! Call `fledge::finalize_version()`.
+      ! Call `fledge0::finalize_version()`.
     Output
       NULL
 

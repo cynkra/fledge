@@ -32,7 +32,7 @@ galley_use_installed <- function() {
 }
 
 render_galley <- function(name, md_name) {
-  pkg <- "fledge"
+  pkg <- "fledge0"
   # FIXME: Hack!
   installed <- galley_use_installed()
   # stopifnot(!installed)

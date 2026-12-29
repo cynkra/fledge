@@ -1,6 +1,11 @@
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# fledge
+# fledge0
+
+> **Note:** fledge0 is the frozen CRAN 0.1.4 line of fledge, kept installable under another name.
+> It receives no new features; development continues in [fledge](https://github.com/cynkra/fledge).
+> Install it with
+> `install.packages("fledge0", repos = c("https://cynkra.r-universe.dev", "https://cloud.r-project.org"))`.
 
 > Smoother change tracking and versioning for R packages.
 
@@ -48,9 +53,9 @@ Also tweak the CI workflow accordingly. :sweat_smile:
 
 For informative commit messages refer to the [Tidyverse style guide](https://style.tidyverse.org/news.html).
 
-- Run [`fledge::bump_version()`](https://rdrr.io/pkg/fledge/man/bump_version.html) regularly e.g. before every coffee break or at the end of the day or of the week. If you forgot to merge one PR run [`fledge::unbump_version()`](https://rdrr.io/pkg/fledge/man/unbump_version.html), merge the PR with an informative squash commit message, then run [`fledge::bump_version()`](https://rdrr.io/pkg/fledge/man/bump_version.html) and go drink that coffee!
+- Run [`fledge0::bump_version()`](https://rdrr.io/pkg/fledge/man/bump_version.html) regularly e.g. before every coffee break or at the end of the day or of the week. If you forgot to merge one PR run [`fledge0::unbump_version()`](https://rdrr.io/pkg/fledge/man/unbump_version.html), merge the PR with an informative squash commit message, then run [`fledge0::bump_version()`](https://rdrr.io/pkg/fledge/man/bump_version.html) and go drink that coffee!
 
-- Run [`fledge::finalize_version()`](https://rdrr.io/pkg/fledge/man/finalize_version.html) if you add to edit `NEWS.md` manually e.g. if you made a typo or are not happy with a phrasing after thinking about it. Even if you edit a lot, what’s been written in by fledge is still a good place-holder.
+- Run [`fledge0::finalize_version()`](https://rdrr.io/pkg/fledge/man/finalize_version.html) if you add to edit `NEWS.md` manually e.g. if you made a typo or are not happy with a phrasing after thinking about it. Even if you edit a lot, what’s been written in by fledge is still a good place-holder.
 
 - Follow the recommended steps at release (see `vignette("fledge")` usage section).
 
@@ -69,12 +74,12 @@ Click on the image above to show in a separate tab.
 Install from cynkra’s R-universe using:
 
 <pre class='chroma'>
-<span><span class='nf'><a href='https://rdrr.io/r/utils/install.packages.html'>install.packages</a></span><span class='o'>(</span><span class='s'>"fledge"</span>, repos <span class='o'>=</span> <span class='s'>"https://cynkra.r-universe.dev"</span><span class='o'>)</span></span></pre>
+<span><span class='nf'><a href='https://rdrr.io/r/utils/install.packages.html'>install.packages</a></span><span class='o'>(</span><span class='s'>"fledge0"</span>, repos <span class='o'>=</span> <span class='nf'><a href='https://rdrr.io/r/base/c.html'>c</a></span><span class='o'>(</span><span class='s'>"https://cynkra.r-universe.dev"</span>, <span class='s'>"https://cloud.r-project.org"</span><span class='o'>)</span><span class='o'>)</span></span></pre>
 
 Or install from GitHub using:
 
 <pre class='chroma'>
-<span><span class='nf'>devtools</span><span class='nf'>::</span><span class='nf'><a href='https://rdrr.io/pkg/remotes/man/install_github.html'>install_github</a></span><span class='o'>(</span><span class='s'>"cynkra/fledge"</span><span class='o'>)</span></span></pre>
+<span><span class='nf'>devtools</span><span class='nf'>::</span><span class='nf'><a href='https://rdrr.io/pkg/remotes/man/install_github.html'>install_github</a></span><span class='o'>(</span><span class='s'>"cynkra/fledge@fledge0"</span><span class='o'>)</span></span></pre>
 
 If you are used to making workflow packages (e.g. [devtools](https://usethis.r-lib.org/articles/articles/usethis-setup.html#use-usethis-or-devtools-in-interactive-work)) available for all your interactive work, you might enjoy loading fledge in your [.Rprofile](https://rstats.wtf/r-startup.html#rprofile).
 
@@ -84,8 +89,8 @@ If you are used to making workflow packages (e.g. [devtools](https://usethis.r-
 
 - If your package…
 
-  - is brand-new, remember to run [`fledge::bump_version()`](https://rdrr.io/pkg/fledge/man/bump_version.html) regularly.
-  - has already undergone some development, it is not too late to jump on the train! Run [`fledge::bump_version()`](https://rdrr.io/pkg/fledge/man/bump_version.html) and then [`fledge::finalize_version()`](https://rdrr.io/pkg/fledge/man/finalize_version.html).
+  - is brand-new, remember to run [`fledge0::bump_version()`](https://rdrr.io/pkg/fledge/man/bump_version.html) regularly.
+  - has already undergone some development, it is not too late to jump on the train! Run [`fledge0::bump_version()`](https://rdrr.io/pkg/fledge/man/bump_version.html) and then [`fledge0::finalize_version()`](https://rdrr.io/pkg/fledge/man/finalize_version.html).
 
 - Add a mention of fledge usage in your contributing guide, as contributors might not know about it. A comment is added to the top of `NEWS.md`, but it tends to be ignored occasionally.
 

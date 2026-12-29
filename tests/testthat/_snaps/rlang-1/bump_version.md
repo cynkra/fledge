@@ -19,7 +19,7 @@
       -- Tagging Version --
       
       > Creating tag v0.0.0.9001 with tag message derived from 'NEWS.md'.
-      ! Call `fledge::finalize_version(push = TRUE)`.
+      ! Call `fledge0::finalize_version(push = TRUE)`.
     Output
       NULL
 
@@ -42,8 +42,8 @@
       > Committing changes.
       i Preparing package for release (CRAN or otherwise).
       ! Convert the change log in 'NEWS.md' to release notes.
-      ! After CRAN release, call `fledge::tag_version()` and
-      `fledge::bump_version()` to re-enter development mode
+      ! After CRAN release, call `fledge0::tag_version()` and
+      `fledge0::bump_version()` to re-enter development mode
 
 # bump_version() errors informatively for forbidden notifications
 
