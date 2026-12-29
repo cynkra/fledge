@@ -161,22 +161,46 @@ is_conventional_commit <- function(message) {
   grepl(conventional_commit_header_pattern(), message)
 }
 
-# A footer as the Conventional Commits 1.0.0 specification defines it:
-# the token starts a line in the footer block, which follows a blank line,
-# and is followed by a colon, a space, and text.
-# Other footers may precede it in the same block.
-# The token is case-sensitive.
+# Detects a `BREAKING CHANGE:` or `BREAKING-CHANGE:` footer,
+# read more generously than Conventional Commits 1.0.0 defines it.
+#
+# What counts: the token starts a line and is followed by a colon,
+# then by spaces or tabs and text, or by text on an indented next line.
+# The lines between it and the closest blank line above, if any,
+# must be other footers (`Token: text` or `Token #text`,
+# with letters, digits, `_` and `-` in the token) and their indented continuation lines.
+# So any paragraph of the body that starts with the token counts,
+# not only the last block of the message:
+# a quoted commit message or release note, or a code block after a blank line, also do.
+#
+# What does not count: a token in other case, a token in the first paragraph,
+# and a token after a line that is not a footer.
+# That includes a footer without a space after the colon (`Refs:1`),
+# and one with characters outside ASCII in its token.
+# A lone carriage return does not end a line.
+#
+# Each line is looked at a fixed number of times,
+# so the time is linear in the length of the message.
 has_breaking_change_footer <- function(message) {
   message <- gsub("\r\n", "\n", message, fixed = TRUE)
-  # Possessive quantifiers keep the match linear in the length of the message.
-  # They never give a footer back, so the lookahead keeps the hyphenated token,
-  # which has the shape of any other footer, from being consumed as one.
-  other_footers <- paste0(
-    "(?:(?!BREAKING-CHANGE: )",
-    "[A-Za-z][A-Za-z-]*+(?:: | #)[^\n]*+\n(?:[ \t][^\n]*+\n)*+)*+"
-  )
-  pattern <- paste0("\n[ \t]*\n", other_footers, "BREAKING[ -]CHANGE: \\S")
-  grepl(pattern, message, perl = TRUE)
+  lines <- unlist(strsplit(message, "\n", fixed = TRUE))
+  n <- length(lines)
+
+  blank <- !grepl("[^ \t]", lines)
+  indented <- grepl("^[ \t]", lines) & !blank
+  after_blank <- c(TRUE, blank[-n])[seq_len(n)]
+  footer <- grepl("^[A-Za-z0-9_-]+(: | #)", lines)
+  token <- grepl("^BREAKING[ -]CHANGE:[ \t]+[^ \t]", lines) |
+    (grepl("^BREAKING[ -]CHANGE:[ \t]*$", lines) & c(indented[-1], FALSE)[seq_len(n)])
+
+  # A line that ends the run of footers its paragraph starts with
+  breaks_run <- !blank & !footer & (!indented | after_blank)
+  n_breaks <- cumsum(breaks_run)
+  last_blank <- cummax(ifelse(blank, seq_len(n), 0L))
+  n_breaks_before <- n_breaks - breaks_run - c(0L, n_breaks)[last_blank + 1L]
+
+  # The blank line must itself follow a line, the header
+  any(token & last_blank > 1L & n_breaks_before == 0L)
 }
 
 parse_conventional_commit <- function(
@@ -202,7 +226,7 @@ parse_conventional_commit <- function(
 
   # A breaking change is marked with `!` in the header
   # or with a `BREAKING CHANGE:` or `BREAKING-CHANGE:` footer in the body.
-  breaking <- grepl("!:", header) || breaking_footer
+  breaking <- any(grepl("!:", header)) || isTRUE(breaking_footer)
   breaking_prefix <- if (breaking) {
     "Breaking change: "
   } else {

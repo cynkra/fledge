@@ -116,6 +116,89 @@ test_that("Breaking change footers must be footers", {
   )
 })
 
+test_that("Breaking change footers are found in a footer block", {
+  # Digits and underscores in the token of a preceding footer
+  expect_true(
+    has_breaking_change_footer("feat: add a\n\nRefs2: 1\nBREAKING CHANGE: b")
+  )
+  expect_true(
+    has_breaking_change_footer("feat: add a\n\nChange_Id: 1\nBREAKING CHANGE: b")
+  )
+  # More than one space, or a tab, after the colon
+  expect_true(has_breaking_change_footer("feat: add a\n\nBREAKING CHANGE:  b"))
+  expect_true(has_breaking_change_footer("feat: add a\n\nBREAKING CHANGE:\tb"))
+  # The text on an indented next line
+  expect_true(has_breaking_change_footer("feat: add a\n\nBREAKING CHANGE:\n  b"))
+  expect_false(has_breaking_change_footer("feat: add a\n\nBREAKING CHANGE:\nb"))
+  expect_false(
+    has_breaking_change_footer("feat: add a\n\nBREAKING CHANGE:\n \n  b")
+  )
+
+  # Documented limits: these lines are not footers, so they end the block
+  expect_false(
+    has_breaking_change_footer("feat: add a\n\nRefs:1\nBREAKING CHANGE: b")
+  )
+  expect_false(
+    has_breaking_change_footer("feat: add a\n\nRef\u00e9: 1\nBREAKING CHANGE: b")
+  )
+  # A lone carriage return does not end a line
+  expect_false(has_breaking_change_footer("feat: add a\r\rBREAKING CHANGE: b"))
+
+  # Always one value
+  expect_false(has_breaking_change_footer(""))
+  expect_false(has_breaking_change_footer(character()))
+})
+
+test_that("Any paragraph that starts with the breaking change token counts", {
+  # Not only the last block of the message
+  not_last <- extract_newsworthy_items(
+    "feat: add a\n\nBREAKING CHANGE: everything changed\n\nMore details."
+  )
+  expect_true(not_last$breaking)
+
+  # A deliberate choice: quoted text after a blank line counts too
+  expect_true(
+    extract_newsworthy_items(
+      "feat: add a\n\n```\n\nBREAKING CHANGE: quoted\n```\n\nMore details."
+    )$breaking
+  )
+
+  # The first paragraph is the header
+  expect_false(has_breaking_change_footer("BREAKING CHANGE: everything changed"))
+  expect_false(has_breaking_change_footer("\nBREAKING CHANGE: everything changed"))
+})
+
+test_that("`!` and a breaking change footer give one breaking entry", {
+  both <- extract_newsworthy_items(
+    "feat!: add a\n\nBREAKING CHANGE: everything changed"
+  )
+  expect_identical(nrow(both), 1L)
+  expect_true(both$breaking)
+  expect_identical(lengths(gregexpr("Breaking change: ", both$description)), 1L)
+  expect_true(startsWith(both$description, "Breaking change: add a"))
+})
+
+test_that("Breaking change footers are looked up in linear time", {
+  # Whitespace-only lines are both paragraph separators and indented lines
+  k <- 32000
+  shapes <- list(
+    paste0("feat: add a\n", strrep(" \nRefs: 1\n", k)),
+    paste0("feat: add a\n", strrep("\t\nCo-authored-by: A <a@b.c>\n", k)),
+    paste0("feat: add a\n\nRefs: 1\n", strrep("  continued\n", k)),
+    paste0("feat: add a\n\nBREAKING CHANGE:", strrep(" ", 10 * k))
+  )
+  for (shape in shapes) {
+    elapsed <- system.time(found <- has_breaking_change_footer(shape))[["elapsed"]]
+    expect_false(found)
+    expect_lt(elapsed, 5)
+
+    with_footer <- paste0(shape, "\n\nBREAKING CHANGE: everything changed")
+    elapsed <- system.time(found <- has_breaking_change_footer(with_footer))[["elapsed"]]
+    expect_true(found)
+    expect_lt(elapsed, 5)
+  }
+})
+
 test_that("Can parse breaking change footers in PR squash commits", {
   local_mocked_bindings(
     harvest_pr_data = function(message) {
