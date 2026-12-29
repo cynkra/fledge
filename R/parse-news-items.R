@@ -161,7 +161,54 @@ is_conventional_commit <- function(message) {
   grepl(conventional_commit_header_pattern(), message)
 }
 
-parse_conventional_commit <- function(message) {
+# Detects a `BREAKING CHANGE:` or `BREAKING-CHANGE:` footer,
+# read more generously than Conventional Commits 1.0.0 defines it.
+#
+# What counts: the token starts a line and is followed by a colon,
+# then by spaces or tabs and text, or by text on an indented next line.
+# The lines between it and the closest blank line above, if any,
+# must be other footers (`Token: text` or `Token #text`,
+# with letters, digits, `_` and `-` in the token) and their indented continuation lines.
+# So any paragraph of the body that starts with the token counts,
+# not only the last block of the message:
+# a quoted commit message or release note, or a code block after a blank line, also do.
+#
+# What does not count: a token in other case, a token on the first two lines,
+# and a token after a line that is not a footer.
+# That includes a footer without a space after the colon (`Refs:1`),
+# and one with characters outside ASCII in its token.
+# A lone carriage return does not end a line.
+#
+# Each line is looked at a fixed number of times,
+# so the time is linear in the length of the message.
+# Expects one message, and returns one value.
+has_breaking_change_footer <- function(message) {
+  message <- gsub("\r\n", "\n", message, fixed = TRUE)
+  lines <- unlist(strsplit(message, "\n", fixed = TRUE))
+  n <- length(lines)
+
+  blank <- !grepl("[^ \t]", lines)
+  indented <- grepl("^[ \t]", lines) & !blank
+  after_blank <- c(TRUE, blank[-n])[seq_len(n)]
+  footer <- grepl("^[A-Za-z0-9_-]+(: | #)", lines)
+  token <- grepl("^BREAKING[ -]CHANGE:[ \t]+[^ \t]", lines) |
+    (grepl("^BREAKING[ -]CHANGE:[ \t]*$", lines) & c(indented[-1], FALSE)[seq_len(n)])
+
+  # A line that ends the run of footers its paragraph starts with
+  breaks_run <- !blank & !footer & (!indented | after_blank)
+  n_breaks <- cumsum(breaks_run)
+  last_blank <- cummax(ifelse(blank, seq_len(n), 0L))
+  n_breaks_before <- n_breaks - breaks_run - c(0L, n_breaks)[last_blank + 1L]
+
+  # The blank line must not be the first line of the message.
+  # After leading blank lines, the token may start the first paragraph.
+  any(token & last_blank > 1L & n_breaks_before == 0L)
+}
+
+parse_conventional_commit <- function(
+  message,
+  breaking_footer = has_breaking_change_footer(message)
+) {
   type_matches <- regexpr(conventional_commit_header_pattern(), message)
   header <- regmatches(message, type_matches)
 
@@ -179,7 +226,9 @@ parse_conventional_commit <- function(message) {
 
   description <- add_squash_info(description)
 
-  breaking <- grepl("!:", header)
+  # A breaking change is marked with `!` in the header
+  # or with a `BREAKING CHANGE:` or `BREAKING-CHANGE:` footer in the body.
+  breaking <- grepl("!:", header) || breaking_footer
   breaking_prefix <- if (breaking) {
     "Breaking change: "
   } else {
@@ -267,7 +316,12 @@ parse_merge_commit <- function(message) {
   }
 
   if (is_conventional_commit(title)) {
-    return(parse_conventional_commit(description))
+    # The description of a pull request is built from its title only,
+    # so the footer is looked up in the original message.
+    return(parse_conventional_commit(
+      description,
+      breaking_footer = has_breaking_change_footer(message)
+    ))
   } else {
     return(parse_bullet_commit(description))
   }
