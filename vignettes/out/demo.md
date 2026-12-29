@@ -226,11 +226,11 @@ git commit -m "- Add tests for frobnication."
 
 ### Update NEWS.md
 
-We use `fledge::bump_version()` to assign a new dev version number to
+We use `fledge0::bump_version()` to assign a new dev version number to
 the package and also update `NEWS.md`.
 
 ``` r
-fledge::bump_version()
+fledge0::bump_version()
 ## → Scraping [32m[32m4[32m[39m commit messages.
 ## [32m✔[39m Found [32m[32m2[32m[39m NEWS-worthy entries.
 ## 
@@ -248,7 +248,7 @@ fledge::bump_version()
 ## 
 ## → Creating tag [32m[32mv0.0.0.9001[32m[39m with tag message derived from [34m[34mNEWS.md[34m[39m.
 ## [31m●[39m Edit [34m'NEWS.md'[39m
-## [33m![39m Call [30m[47m[30m[47m`fledge::finalize_version()`[47m[30m[49m[39m.
+## [33m![39m Call [30m[47m[30m[47m`fledge0::finalize_version()`[47m[30m[49m[39m.
 ## NULL
 ```
 
@@ -297,12 +297,12 @@ This does not affect the original commit message, only `NEWS.md`.
 ### Finalize version
 
 After tweaking `NEWS.md`, it is important to use
-`fledge::finalize_version()` and not to commit manually. This ensures
+`fledge0::finalize_version()` and not to commit manually. This ensures
 that the tag is set to the correct version in spite of the `NEWS.md`
 update. It should be called when `NEWS.md` is manually updated.
 
 ``` r
-fledge::finalize_version()
+fledge0::finalize_version()
 ## → Resetting to previous commit.
 ## → Committing changes.
 ## 
@@ -313,7 +313,7 @@ fledge::finalize_version()
 ```
 
 When done, we push to the *remote* (GitHub or another Git service) with
-tags using `fledge::finalize_version(push = TRUE)`, as advised. In this
+tags using `fledge0::finalize_version(push = TRUE)`, as advised. In this
 demo, no remote repository is set up, and the push process is not shown.
 
 ### Change code and commit
@@ -402,7 +402,7 @@ Now that we have added super-frobnication support to our package, it is
 time to bump the version again.
 
 ``` r
-fledge::bump_version()
+fledge0::bump_version()
 ## → Scraping [32m[32m2[32m[39m commit messages.
 ## [32m✔[39m Found [32m[32m1[32m[39m NEWS-worthy entries.
 ## 
@@ -420,7 +420,7 @@ fledge::bump_version()
 ## 
 ## → Creating tag [32m[32mv0.0.0.9002[32m[39m with tag message derived from [34m[34mNEWS.md[34m[39m.
 ## [31m●[39m Edit [34m'NEWS.md'[39m
-## [33m![39m Call [30m[47m[30m[47m`fledge::finalize_version()`[47m[30m[49m[39m.
+## [33m![39m Call [30m[47m[30m[47m`fledge0::finalize_version()`[47m[30m[49m[39m.
 ## NULL
 news <- readLines("NEWS.md")
 cat(news, sep = "\n")
@@ -452,10 +452,10 @@ messages that we provided earlier.
 ### Bump version for release
 
 We wish to release this package as a patch and so we use
-`fledge::bump_version()` with the “patch” argument.
+`fledge0::bump_version()` with the “patch” argument.
 
 ``` r
-fledge::bump_version("patch")
+fledge0::bump_version("patch")
 ## → Scraping [32m[32m1[32m[39m commit messages.
 ## [32m✔[39m Found [32m[32m1[32m[39m NEWS-worthy entries.
 ## 
@@ -471,8 +471,8 @@ fledge::bump_version("patch")
 ## [36mℹ[39m Preparing package for release (CRAN or otherwise).
 ## [31m●[39m Edit [34m'NEWS.md'[39m
 ## [33m![39m Convert the change log in [34m[34mNEWS.md[34m[39m to release notes.
-## [33m![39m After CRAN release, call [30m[47m[30m[47m`fledge::tag_version()`[47m[30m[49m[39m and
-## [30m[47m[30m[47m`fledge::bump_version()`[47m[30m[49m[39m to re-enter development mode
+## [33m![39m After CRAN release, call [30m[47m[30m[47m`fledge0::tag_version()`[47m[30m[49m[39m and
+## [30m[47m[30m[47m`fledge0::bump_version()`[47m[30m[49m[39m to re-enter development mode
 ```
 
 This updates the version of our package to 0.0.1.
@@ -557,10 +557,10 @@ new version for development.
 ### Tag version
 
 It is now the time to tag the released version using the
-`fledge::tag_version()` function.
+`fledge0::tag_version()` function.
 
 ``` r
-fledge::tag_version()
+fledge0::tag_version()
 ## 
 ## ── [1m[1mTagging Version[1m[22m ──
 ## 
@@ -579,10 +579,10 @@ You need to submit the draft release from the GitHub release page.
 ### Restart development
 
 We will now make the package ready for future development. The
-`fledge::bump_version()` takes care of it.
+`fledge0::bump_version()` takes care of it.
 
 ``` r
-fledge::bump_version()
+fledge0::bump_version()
 ## → Scraping [32m[32m1[32m[39m commit messages.
 ## [32m✔[39m Found [32m[32m1[32m[39m NEWS-worthy entries.
 ## 
@@ -600,7 +600,7 @@ fledge::bump_version()
 ## 
 ## → Creating tag [32m[32mv0.0.1.9000[32m[39m with tag message derived from [34m[34mNEWS.md[34m[39m.
 ## [31m●[39m Edit [34m'NEWS.md'[39m
-## [33m![39m Call [30m[47m[30m[47m`fledge::finalize_version()`[47m[30m[49m[39m.
+## [33m![39m Call [30m[47m[30m[47m`fledge0::finalize_version()`[47m[30m[49m[39m.
 ## NULL
 news <- readLines("NEWS.md")
 cat(news, sep = "\n")

@@ -9,7 +9,7 @@ The following steps are required to set up {fledge} for first time use, with you
 1. Call `bump_version()` as given below to set the package version
 
     ```
-    fledge::bump_version()
+    fledge0::bump_version()
     ```
 
 2. Edit `NEWS.md` if required (typo fixes, rephrasing, grouping).    
@@ -17,7 +17,7 @@ The following steps are required to set up {fledge} for first time use, with you
 3. Call `finalize_version()` as given below to update `NEWS.md`
 
     ```
-    fledge::finalize_version()
+    fledge0::finalize_version()
     ```
 
 You are all set to switch to the development stage now.
@@ -37,7 +37,7 @@ In order to do this, the following steps need to be included throughout the deve
 2. When you want to assign a version number to the current state of your R package e.g. at the end of the day or before a break, call
 
     ```r
-    fledge::bump_version()
+    fledge0::bump_version()
     ```
 
     The default argument for bump_version is "dev". So the dev part of the version number will be updated.
@@ -45,7 +45,7 @@ In order to do this, the following steps need to be included throughout the deve
 
 3. Edit `NEWS.md` if required (typo fixes, rephrasing, grouping).
 
-4. Call `finalize_version()`: `fledge::finalize_version()`. This achieves the following:
+4. Call `finalize_version()`: `fledge0::finalize_version()`. This achieves the following:
     - `NEWS.md` is now composed, based on the most recent commit messages.
             To understand how `NEWS.md` is updated by fledge, see the section on `NEWS.md` implementation.
     - A new version number is assigned automatically (this is modeled after `usethis::use_version()`).
@@ -58,7 +58,7 @@ When you want to release your package to CRAN, follow the steps below:
 1. Call bump_version() with the appropriate argument (`"patch"`, `"major"`, `"minor"`). e.g.,
 
     ```r
-    fledge::bump_version("patch")
+    fledge0::bump_version("patch")
     ```
 
 2. Edit `NEWS.md`, convert the "change log" to "release notes" -- a higher-level description of features and bug fixes (typo fixes, rephrasing, grouping).
@@ -66,7 +66,7 @@ When you want to release your package to CRAN, follow the steps below:
 3. Call `commit_version()` as below
 
     ```r
-    fledge::commit_version()
+    fledge0::commit_version()
     ```
 
 4. Make any necessary adjustments before releasing to CRAN depending on results of preparatory / incoming checks.
@@ -74,8 +74,8 @@ When you want to release your package to CRAN, follow the steps below:
 5. Once the release/changes have been accepted by CRAN, use the following calls to tag the released version and to switch to a development version immediately.
 
     ```
-    fledge::tag_version()
-    fledge::bump_version()
+    fledge0::tag_version()
+    fledge0::bump_version()
     ```
 
 6. Return to development mode!

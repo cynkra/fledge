@@ -15,9 +15,9 @@ finalize_version_impl <- function(push, suggest_finalize = TRUE) {
     edit_news()
 
     if (has_remote_branch(gert::git_branch())) {
-      command <- "fledge::finalize_version(push = TRUE)"
+      command <- "fledge0::finalize_version(push = TRUE)"
     } else {
-      command <- "fledge::finalize_version()"
+      command <- "fledge0::finalize_version()"
     }
     if (fledge_chatty()) {
       cli_alert_warning("Call {.code {command}}.")

@@ -12,7 +12,13 @@ knitr::opts_chunk$set(
   out.width = "100%"
 )
 ```
-# fledge
+# fledge0
+
+> **Note:** fledge0 is the frozen CRAN 0.1.4 line of fledge, kept installable under another name.
+> It receives no new features; development continues in [fledge](https://github.com/cynkra/fledge).
+> The badges and the links to the documentation site below describe the current development line, not this one.
+> Install it with
+> `install.packages("fledge0", repos = c("https://cynkra.r-universe.dev", "https://cloud.r-project.org"))`.
 
 > Smoother change tracking and versioning for R packages.
 
@@ -41,5 +47,5 @@ Click on the image above to show in a separate tab.
 
 ## How to get started?
 
-Check out the general vignette `vignette("fledge")`, and for the whole game, the demo vignette `vignette("demo")`.
+Check out the general vignette `vignette("fledge", package = "fledge0")`, and for the whole game, the demo vignette `vignette("demo", package = "fledge0")`.
 Feel free to [ask us questions](https://github.com/cynkra/fledge/discussions)!
