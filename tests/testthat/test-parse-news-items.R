@@ -134,6 +134,15 @@ test_that("Breaking change footers are found in a footer block", {
     has_breaking_change_footer("feat: add a\n\nBREAKING CHANGE:\n \n  b")
   )
 
+  # The `Token #text` form of a preceding footer
+  expect_true(
+    has_breaking_change_footer("feat: add a\n\nRefs #1\nBREAKING CHANGE: b")
+  )
+  # An indented line cannot start the block
+  expect_false(
+    has_breaking_change_footer("feat: add a\n\n  indented\nBREAKING CHANGE: b")
+  )
+
   # Documented limits: these lines are not footers, so they end the block
   expect_false(
     has_breaking_change_footer("feat: add a\n\nRefs:1\nBREAKING CHANGE: b")
@@ -163,7 +172,7 @@ test_that("Any paragraph that starts with the breaking change token counts", {
     )$breaking
   )
 
-  # The first paragraph is the header
+  # The token on the first line, or right after a leading blank line
   expect_false(has_breaking_change_footer("BREAKING CHANGE: everything changed"))
   expect_false(has_breaking_change_footer("\nBREAKING CHANGE: everything changed"))
 })

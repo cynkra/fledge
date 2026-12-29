@@ -173,7 +173,7 @@ is_conventional_commit <- function(message) {
 # not only the last block of the message:
 # a quoted commit message or release note, or a code block after a blank line, also do.
 #
-# What does not count: a token in other case, a token in the first paragraph,
+# What does not count: a token in other case, a token on the first two lines,
 # and a token after a line that is not a footer.
 # That includes a footer without a space after the colon (`Refs:1`),
 # and one with characters outside ASCII in its token.
@@ -181,6 +181,7 @@ is_conventional_commit <- function(message) {
 #
 # Each line is looked at a fixed number of times,
 # so the time is linear in the length of the message.
+# Expects one message, and returns one value.
 has_breaking_change_footer <- function(message) {
   message <- gsub("\r\n", "\n", message, fixed = TRUE)
   lines <- unlist(strsplit(message, "\n", fixed = TRUE))
@@ -199,7 +200,8 @@ has_breaking_change_footer <- function(message) {
   last_blank <- cummax(ifelse(blank, seq_len(n), 0L))
   n_breaks_before <- n_breaks - breaks_run - c(0L, n_breaks)[last_blank + 1L]
 
-  # The blank line must itself follow a line, the header
+  # The blank line must not be the first line of the message.
+  # After leading blank lines, the token may start the first paragraph.
   any(token & last_blank > 1L & n_breaks_before == 0L)
 }
 
@@ -226,7 +228,7 @@ parse_conventional_commit <- function(
 
   # A breaking change is marked with `!` in the header
   # or with a `BREAKING CHANGE:` or `BREAKING-CHANGE:` footer in the body.
-  breaking <- any(grepl("!:", header)) || isTRUE(breaking_footer)
+  breaking <- grepl("!:", header) || breaking_footer
   breaking_prefix <- if (breaking) {
     "Breaking change: "
   } else {
