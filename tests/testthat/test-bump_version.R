@@ -141,3 +141,101 @@ test_that("bump_version() does nothing if no preamble and not interactive", {
 
   expect_snapshot(bump_version())
 })
+
+test_that("get_main_branch() falls back to the configuration with a warning if the remote can't be queried", {
+  repo <- withr::local_tempdir(pattern = "main-branch")
+  gert::git_init(repo)
+  gert::git_config_set("init.defaultbranch", "trunk", repo = repo)
+  gert::git_remote_add(file.path(repo, "does-not-exist"), "origin", repo = repo)
+
+  expect_error(get_main_branch_remote("origin", repo))
+  # The message of the parent condition depends on the libgit2 version.
+  cnd <- expect_warning(main_branch <- get_main_branch(repo), "can't be queried")
+  expect_match(conditionMessage(cnd), "origin", fixed = TRUE)
+  expect_match(conditionMessage(cnd), "trunk", fixed = TRUE)
+  expect_s3_class(cnd$parent, "error")
+  expect_equal(main_branch, "trunk")
+})
+
+test_that("get_main_branch() falls back silently if the remote reports no default branch", {
+  repo <- withr::local_tempdir(pattern = "main-branch")
+  remote <- withr::local_tempdir(pattern = "main-branch-remote")
+  gert::git_init(repo)
+  gert::git_config_set("init.defaultbranch", "trunk", repo = repo)
+  gert::git_init(remote, bare = TRUE)
+  gert::git_remote_add(remote, "origin", repo = repo)
+
+  expect_no_warning(main_branch <- get_main_branch(repo))
+  expect_equal(main_branch, "trunk")
+})
+
+test_that("get_main_branch() prefers the remote over the configuration", {
+  repo <- withr::local_tempdir(pattern = "main-branch")
+  remote <- withr::local_tempdir(pattern = "main-branch-remote")
+  gert::git_init(repo)
+  gert::git_config_set("user.name", "Test", repo = repo)
+  gert::git_config_set("user.email", "test@example.com", repo = repo)
+  gert::git_config_set("init.defaultbranch", "trunk", repo = repo)
+  writeLines("a", file.path(repo, "a"))
+  gert::git_add("a", repo = repo)
+  gert::git_commit("First commit", repo = repo)
+  gert::git_branch_create("devel", repo = repo)
+  gert::git_clone(repo, remote, bare = TRUE, verbose = FALSE)
+  gert::git_remote_add(remote, "origin", repo = repo)
+  gert::git_fetch("origin", repo = repo, verbose = FALSE)
+
+  expect_equal(get_main_branch(repo), "devel")
+})
+
+test_that("get_main_branch() does not cache the fallback to the configuration", {
+  repo <- withr::local_tempdir(pattern = "main-branch")
+  remote <- file.path(withr::local_tempdir(pattern = "main-branch-remote"), "remote")
+  gert::git_init(repo)
+  gert::git_config_set("user.name", "Test", repo = repo)
+  gert::git_config_set("user.email", "test@example.com", repo = repo)
+  gert::git_config_set("init.defaultbranch", "trunk", repo = repo)
+  writeLines("a", file.path(repo, "a"))
+  gert::git_add("a", repo = repo)
+  gert::git_commit("First commit", repo = repo)
+  gert::git_branch_create("devel", repo = repo)
+  gert::git_remote_add(remote, "origin", repo = repo)
+
+  # The remote does not exist yet.
+  expect_warning(main_branch <- get_main_branch(repo), "can't be queried")
+  expect_equal(main_branch, "trunk")
+
+  # The remote becomes reachable in the same session.
+  gert::git_clone(repo, remote, bare = TRUE, verbose = FALSE)
+  expect_no_warning(main_branch <- get_main_branch(repo))
+  expect_equal(main_branch, "devel")
+
+  # The result from the remote is cached.
+  unlink(remote, recursive = TRUE)
+  expect_no_warning(main_branch <- get_main_branch(repo))
+  expect_equal(main_branch, "devel")
+})
+
+test_that("get_main_branch() fails if neither remote nor configuration give a branch", {
+  local_mocked_bindings(get_main_branch_config = function(repo) character())
+  repo <- withr::local_tempdir(pattern = "main-branch")
+  remote <- withr::local_tempdir(pattern = "main-branch-remote")
+  gert::git_init(repo)
+
+  # No remote.
+  expect_snapshot(error = TRUE, {
+    get_main_branch(repo)
+  })
+
+  # A remote that can't be queried.
+  # The message of the parent condition depends on the libgit2 version.
+  gert::git_remote_add(file.path(repo, "does-not-exist"), "origin", repo = repo)
+  cnd <- expect_error(get_main_branch(repo), "can't be queried")
+  expect_s3_class(cnd$parent, "error")
+
+  # A remote without a default branch.
+  gert::git_init(remote, bare = TRUE)
+  gert::git_remote_set_url(remote, "origin", repo = repo)
+  expect_snapshot(error = TRUE, {
+    get_main_branch(repo)
+  })
+})
