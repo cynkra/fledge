@@ -7,18 +7,10 @@
 on:
   push:
     branches:
-      - main
-      - master
-      - release
-      - next
       - fledge0
   pull_request:
     branches:
-      - main
       - fledge0
-      # Release branches such as v2.0-cyanoptera, not their suffixed siblings such as v2.0-cyanoptera-dev
-      - "v[0-9]+.[0-9]+-[a-z]+"
-      - master
   # Dispatchable on any branch, so that a release branch is checked, and its
   # source tarball uploaded, before the CRAN submission takes it.
   workflow_dispatch:
@@ -58,17 +50,6 @@ on:
         # fledge's dispatch included, uploads the tarball as built, without pigz.
         type: boolean
         default: false
-  # SECURITY: a merge-queue run executes the queued pull request's code with
-  # the base repository's token and secrets, unlike `pull_request`, where a
-  # fork only ever gets a read-only token and no secrets. Adding a fork's pull
-  # request to the queue is therefore as much of a trust decision as merging
-  # it; keep "Require merge queue" paired with a branch rule that only lets
-  # maintainers enqueue.
-  merge_group:
-    types:
-      - checks_requested
-  schedule:
-    - cron: "10 1 * * *"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.ref || github.head_ref || github.sha }}-${{ github.base_ref || '' }}
@@ -162,11 +143,12 @@ jobs:
 
     name: "Smoke test: stock R"
 
+    # Reduced on the frozen branch `fledge0`, where no enabled step writes to the repository:
+    # `statuses` for the commit status, `actions` for the job listing that collect-checks reads.
     permissions:
-      contents: write
+      contents: read
       statuses: write
-      pull-requests: write
-      actions: write
+      actions: read
 
     steps:
       - uses: actions/checkout@v7
@@ -570,12 +552,9 @@ jobs:
 
     name: 'rcc: ${{ matrix.os }} (${{ matrix.r }}) ${{ matrix.desc }}'
 
+    # Reduced on the frozen branch `fledge0`: the update-snapshots step is disabled.
     permissions:
-      # Both required by the update-snapshots action, which opens a pull
-      # request with refreshed snapshots. It is skipped for forks, where the
-      # token is read-only anyway.
-      contents: write
-      pull-requests: write
+      contents: read
 
     strategy:
       fail-fast: false
