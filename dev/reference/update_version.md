@@ -63,7 +63,7 @@ with_demo_project({
   fledge::tag_version()
   print(fledge::get_last_version_tag())
 })
-#> ✔ Setting active project to "/tmp/RtmpX8HEHq/fledge43e23232b972/tea".
+#> ✔ Setting active project to "/tmp/RtmpQeaRTO/fledge403656216eda/tea".
 #> ☐ Edit R/cool-function.R.
 #> → Digesting messages from 3 commits.
 #> ✔ Found 1 NEWS-worthy entry.
@@ -100,6 +100,6 @@ with_demo_project({
 #> # A tibble: 1 × 3
 #>   name   ref              commit                                  
 #>   <chr>  <chr>            <chr>                                   
-#> 1 v0.0.1 refs/tags/v0.0.1 343c171a2d63ac50de1bba3312afc4c61e4ba2ae
+#> 1 v0.0.1 refs/tags/v0.0.1 57b02c8940b619f35b911498223749d666706070
 #> ✔ Setting active project to "<no active project>".
 ```

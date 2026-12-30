@@ -47,7 +47,7 @@ with_demo_project({
   # Once done
   fledge::finalize_version()
 })
-#> ✔ Setting active project to "/tmp/RtmpX8HEHq/fledge43e24e32f261/tea".
+#> ✔ Setting active project to "/tmp/RtmpQeaRTO/fledge40364bf99bc0/tea".
 #> ☐ Edit R/cool-function.R.
 #> → Digesting messages from 3 commits.
 #> ✔ Found 1 NEWS-worthy entry.

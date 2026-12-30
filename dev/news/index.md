@@ -1,5 +1,12 @@
 # Changelog
 
+## fledge 0.1.99.9079 (2026-12-07)
+
+### Features
+
+- Both “doc” and “docs” prefixes are mapped to “Documentation”
+  ([\#842](https://github.com/cynkra/fledge/issues/842)).
+
 ## fledge 0.1.99.9078 (2026-12-03)
 
 ### Chore

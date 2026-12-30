@@ -46,7 +46,7 @@ with_demo_project({
   print(get_top_level_commits(since = NULL))
   print(fledge::get_last_tag())
 })
-#> ✔ Setting active project to "/tmp/RtmpX8HEHq/fledge43e232456716/tea".
+#> ✔ Setting active project to "/tmp/RtmpQeaRTO/fledge403669c1f9a3/tea".
 #> ☐ Edit R/cool-function.R.
 #> → Digesting messages from 3 commits.
 #> ✔ Found 1 NEWS-worthy entry.
@@ -74,13 +74,13 @@ with_demo_project({
 #> # A tibble: 4 × 3
 #>   commit                                   message                         merge
 #>   <chr>                                    <chr>                           <lgl>
-#> 1 5c5b262205bcecc5e579a7deda3748905704503e "fledge: Bump version to 0.0.0… FALSE
-#> 2 66efe0cccae313ba9059b1e3b0d1d8a6c0215cd0 "- Add cool function.\n"        FALSE
+#> 1 badfea9782605cb378dc9b8b77d22bdc8be6f52c "fledge: Bump version to 0.0.0… FALSE
+#> 2 82cee65dcb30619ac6ebd674b582fda2a09a59d8 "- Add cool function.\n"        FALSE
 #> 3 ce0829a4b8ec22d72cff939238e738ff47c2b02b "Add NEWS.md to track changes.… FALSE
 #> 4 f4d0e1eca7798a9dc98ac154ac38ea7079fe8ab5 "First commit\n"                FALSE
 #> # A tibble: 1 × 3
 #>   name        ref                   commit                                  
 #> * <chr>       <chr>                 <chr>                                   
-#> 1 v0.0.0.9001 refs/tags/v0.0.0.9001 52128002c32bceb0035cefce2ddf002f80fbc9ea
+#> 1 v0.0.0.9001 refs/tags/v0.0.0.9001 1d12bb083e3821424c5b7ed8129fcf1add39d162
 #> ✔ Setting active project to "<no active project>".
 ```
