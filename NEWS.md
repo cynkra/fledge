@@ -1,5 +1,12 @@
 <!-- NEWS.md is maintained by https://fledge.cynkra.com, contributors should not edit this file -->
 
+# fledge 0.1.99.9080 (2026-12-31)
+
+## Continuous integration
+
+- Sync the workflows with cynkra/cynkratemplate (#1119).
+
+
 # fledge 0.1.99.9079 (2026-12-07)
 
 ## Features
